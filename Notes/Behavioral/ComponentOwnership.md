@@ -1,3 +1,7 @@
+---
+icon: puzzle
+---
+
 # Component Ownership — Interview Notes
 
 ## Part 1: Necessary Background Notes
@@ -63,6 +67,8 @@ It applies at multiple levels:
 
 ## Part 2: Interview Questions & Ideal Answers
 
+<faq>
+
 ### Q1: What does "component ownership" mean to you, and why does it matter?
 
 **Ideal answer:** Component ownership means a specific team or individual is clearly accountable for a component's
@@ -127,7 +133,7 @@ pairing/code review within the team so knowledge isn't siloed to one engineer, a
 person were unavailable" exercises. Ownership should live at the **team** level, with individuals as primary points of
 contact — not the reverse.
 
----
-
 *If you'd like, I can add a section on ownership specifically for backend microservices, or for design-system component
 libraries in more depth — happy to extend on request.*
+
+</faq>

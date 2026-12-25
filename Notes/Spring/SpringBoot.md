@@ -1,3 +1,7 @@
+---
+icon: rocket
+---
+
 # Spring Boot Interview Notes
 
 Companion to the Spring Framework notes — this file focuses specifically on what Spring Boot adds on top of core Spring:
@@ -26,8 +30,10 @@ boilerplate:
   Tomcat). Spring Boot generates self-contained **FAT / uber JARs** (containing application compiled `.class` files, all
   bundled dependency JARs, and configs) runnable directly on a JRE.
 
-**Interview one-liner:** "Spring Boot is to Spring what a scaffolding tool is to a raw framework — it doesn't add new
+<callout type="quote" title="Interview one-liner">
+"Spring Boot is to Spring what a scaffolding tool is to a raw framework — it doesn't add new
 core capabilities, it removes the setup cost of using the ones that already exist."
+</callout>
 
 ---
 
@@ -43,7 +49,6 @@ public class MyApp {
 }
 
 ```
-
 `@SpringBootApplication` is a meta-annotation combining three core annotations:
 
 | Annotation                 | Role                                                                                                           |
@@ -102,7 +107,7 @@ capability, with compatible versions.
 | `spring-boot-starter-test`         | JUnit Jupiter (JUnit 5), Mockito, AssertJ, Hamcrest, Spring Test                                                                                                        |
 | `spring-boot-starter-validation`   | Bean Validation (Hibernate Validator)                                                                                                                                   |
 | `spring-boot-starter-actuator`     | Production-readiness features, health checks, and metrics endpoints                                                                                                     |
-| `spring-boot-starter-webflux`      | Reactive stack (Netty, Project Reactor) — **cannot be combined with `-web**` in the same app in most setups, since they wire different embedded servers/dispatch models |
+| `spring-boot-starter-webflux`      | Reactive stack (Netty, Project Reactor) — **cannot be combined with `-web`** in the same app in most setups, since they wire different embedded servers/dispatch models |
 
 **Naming Convention:** Official Spring Boot starters follow `spring-boot-starter-*`. Third-party/community starters
 follow the pattern `*-spring-boot-starter` (e.g., `mybatis-spring-boot-starter`).
@@ -155,7 +160,6 @@ negative matches"). This is a very practical, commonly-asked "how would you debu
 @SpringBootApplication(exclude = {DataSourceAutoConfiguration.class})
 
 ```
-
 or via property: `spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration`.
 
 ---
@@ -176,7 +180,6 @@ server:
   port: 8081
 
 ```
-
 ### Profiles
 
 Environment-specific configuration and beans.
@@ -185,7 +188,6 @@ Environment-specific configuration and beans.
 # application-dev.yml, application-prod.yml
 
 ```
-
 Activate via `spring.profiles.active=dev` (property, env var, or `--spring.profiles.active=dev` CLI arg). Beans can be
 restricted to a profile with `@Profile("dev")`. Multiple profiles can be active simultaneously (comma-separated) — later
 ones override earlier ones for conflicting properties.
@@ -201,8 +203,8 @@ don't allow dots/case-sensitivity the way `.properties` files do.
 
 ### Precedence order (abbreviated — see full order in Spring Framework notes §17)
 
-Command-line args > env vars > `application-{profile}.yml` > `application.yml` > `@PropertySource` > defaults. *
-*Command-line args win over everything else** by default — this is the standard way to override config per-deployment
+Command-line args > env vars > `application-{profile}.yml` > `application.yml` > `@PropertySource` > defaults.
+**Command-line args win over everything else** by default — this is the standard way to override config per-deployment
 without rebuilding.
 
 ---
@@ -239,7 +241,6 @@ Switching servers:
 </dependency>
 
 ```
-
 **Customizing the embedded server:** via properties (`server.port`, `server.tomcat.max-threads`,
 `server.compression.enabled`) or a `WebServerFactoryCustomizer<ConfigurableServletWebServerFactory>` bean for
 programmatic control.
@@ -255,8 +256,10 @@ programmatic control.
 * **LiveReload** — auto-refreshes the browser on static resource changes.
 * **Property defaults tuned for development** — e.g., disables template caching so view changes show immediately.
 
-**Interview note:** DevTools restart is *not* true hot-swapping of bytecode (like JRebel) — it's a fast full context
+<callout type="tip" title="Interview note">
+DevTools restart is *not* true hot-swapping of bytecode (like JRebel) — it's a fast full context
 restart, so instance state doesn't survive a restart.
+</callout>
 
 ---
 
@@ -275,7 +278,6 @@ logging.level.com.myapp=DEBUG
 logging.level.org.hibernate.SQL=DEBUG
 
 ```
-
 ### Switching implementations
 
 Swap Logback for **Log4j2** by excluding `spring-boot-starter-logging` and adding `spring-boot-starter-log4j2` — Boot
@@ -291,9 +293,11 @@ without needing a custom Logback encoder — useful for log aggregation pipeline
 `logging.file.name=app.log` or `logging.file.path=/var/logs` — Boot applies sensible rolling-file defaults via Logback
 under the hood.
 
-**Interview note:** logging Hibernate SQL is a very commonly cited debugging trick:
+<callout type="tip" title="Interview note">
+logging Hibernate SQL is a very commonly cited debugging trick:
 `logging.level.org.hibernate.SQL=DEBUG` plus `org.hibernate.orm.jdbc.bind=TRACE` (Hibernate 6/Boot 3) to also see bound
 parameter values.
+</callout>
 
 ---
 
@@ -301,8 +305,8 @@ parameter values.
 
 ### Executable ("fat") JAR
 
-`mvn package` / `gradle bootJar` produces a single runnable JAR containing your compiled classes **plus all dependencies
-** plus an embedded server — run with `java -jar app.jar`. Under the hood, Boot uses a custom `JarLauncher` and
+`mvn package` / `gradle bootJar` produces a single runnable JAR containing your compiled classes **plus all dependencies**
+ plus an embedded server — run with `java -jar app.jar`. Under the hood, Boot uses a custom `JarLauncher` and
 nested-JAR class loading (`BOOT-INF/classes`, `BOOT-INF/lib`) since the JVM doesn't natively support JARs-within-JARs.
 
 ### Layered JARs (for efficient Docker images)
@@ -325,7 +329,6 @@ COPY --from=builder application/ ./
 ENTRYPOINT ["java", "org.springframework.boot.loader.launch.JarLauncher"]
 
 ```
-
 ### Buildpacks
 
 `spring-boot:build-image` (Maven) / `bootBuildImage` (Gradle) builds an OCI-compliant Docker image directly from source
@@ -379,7 +382,6 @@ public class OrderMetrics {
 }
 
 ```
-
 Micrometer is a vendor-neutral metrics facade (like SLF4J, but for metrics) — the same instrumentation code exports to
 Prometheus, Datadog, New Relic, etc. by swapping the registry dependency.
 
@@ -397,7 +399,6 @@ public class FeaturesEndpoint {
 }
 
 ```
-
 Exposes `/actuator/features`.
 
 **Security reminder (repeat because it's a favorite trick question):** only `health` and `info` are exposed over HTTP by
@@ -438,7 +439,6 @@ class UserControllerTest {
 }
 
 ```
-
 ### Testcontainers (very commonly asked about in modern Boot interviews)
 
 Instead of H2 (which behaves subtly differently from production databases), **Testcontainers** spins up a real
@@ -459,7 +459,6 @@ class OrderRepositoryIT {
 }
 
 ```
-
 Boot 3.1+ added first-class support via `@ServiceConnection`, which auto-wires the datasource/connection properties from
 the container without manually registering `@DynamicPropertySource`.
 

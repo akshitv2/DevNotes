@@ -1,3 +1,7 @@
+---
+icon: shapes
+---
+
 # Design Patterns
 
 Design patterns are typical, reusable solutions to commonly occurring software design problems. They fall into three
@@ -13,57 +17,57 @@ main categories:
 
 ### Creational Patterns
 
-* **🔴[Singleton](#5-singleton-critical):** Restricts a class to a single instance while providing global access to it.
-* **🔴[Factory Method](#1-factory-method-critical):** Provides an interface for creating objects, delegating
+* **🔴[Singleton](#5-singleton):** Restricts a class to a single instance while providing global access to it.
+* **🔴[Factory Method](#1-factory-method):** Provides an interface for creating objects, delegating
   instantiation logic to subclasses.
-* **🟠[Abstract Factory](#2-abstract-factory-critical):** Creates families of related or dependent objects without
+* **🟠[Abstract Factory](#2-abstract-factory):** Creates families of related or dependent objects without
   specifying their concrete classes.
-* **🔴[Builder](#3-builder-moderate):** Constructs complex objects step-by-step, separating construction from
+* **🔴[Builder](#3-builder):** Constructs complex objects step-by-step, separating construction from
   representation.
-* **🟡[Prototype](#4-prototype-fringe):** Creates new objects by cloning an existing configured instance.
+* **🟡[Prototype](#4-prototype):** Creates new objects by cloning an existing configured instance.
 
 ### Structural Patterns
 
-* **🔴[Adapter](#1-adapter-critical):** Allows objects with incompatible interfaces to collaborate via a wrapper
+* **🔴[Adapter](#1-adapter):** Allows objects with incompatible interfaces to collaborate via a wrapper
   interface.
-* **🟡[Bridge](#2-bridge-fringe):** Decouples an abstraction from its implementation so both can vary independently.
-* **🟠[Composite](#3-composite-moderate):** Treats individual objects and object compositions uniformly using a tree
+* **🟡[Bridge](#2-bridge):** Decouples an abstraction from its implementation so both can vary independently.
+* **🟠[Composite](#3-composite):** Treats individual objects and object compositions uniformly using a tree
   structure.
-* **🟠[Decorator](#4-decorator-moderate):** Attaches additional responsibilities to an object dynamically without
+* **🟠[Decorator](#4-decorator):** Attaches additional responsibilities to an object dynamically without
   modifying its base code.
-* **🟠[Facade](#5-facade-moderate):** Offers a simplified, high-level interface to a complex system of classes or
+* **🟠[Facade](#5-facade):** Offers a simplified, high-level interface to a complex system of classes or
   libraries.
-* **🟡[Flyweight](#6-flyweight-fringe):** Reduces memory footprint by sharing common parts of state across multiple
+* **🟡[Flyweight](#6-flyweight):** Reduces memory footprint by sharing common parts of state across multiple
   objects.
-* **🟠[Proxy](#7-proxy-moderate):** Provides a placeholder or gatekeeper to control access, caching, or logging for
+* **🟠[Proxy](#7-proxy):** Provides a placeholder or gatekeeper to control access, caching, or logging for
   another object.
 
 ### Behavioral Patterns
 
-* **🔴[Chain of Responsibility](#1-chain-of-responsibility-critical):** Passes a request along a chain of handlers until
+* **🔴[Chain of Responsibility](#1-chain-of-responsibility):** Passes a request along a chain of handlers until
   one processes it.
-* **🔴[Command](#2-command-critical):** Encapsulates a request as an object packaging its own data as well as code,
+* **🔴[Command](#2-command):** Encapsulates a request as an object packaging its own data as well as code,
   enabling queuing, logging, and undo
   operations.
 * **[Interpreter](#behavioral-patterns):** Evaluates language grammar or expressions for a defined representation.
-* **🔴[Iterator](#3-iterator-critical):** Sequentially accesses elements of a collection without exposing its underlying
+* **🔴[Iterator](#3-iterator):** Sequentially accesses elements of a collection without exposing its underlying
   structure.
-* **🟠[Mediator](#4-mediator-moderate):** Centralizes complex communications and control flow between interdependent
+* **🟠[Mediator](#4-mediator):** Centralizes complex communications and control flow between interdependent
   objects.
-* **🟡[Memento](#5-memento-fringe):** Captures and restores an object's internal state without violating encapsulation.
-* **🔴[Observer](#6-observer-critical):** Defines a subscription mechanism to notify multiple objects of state changes.
-* **🔴[State](#7-state-critical):** Permits an object to alter its behavior when its internal state changes.
-* **🔴[Strategy](#8-strategy-critical):** Encapsulates interchangeable algorithms behind a single interface to swap them
+* **🟡[Memento](#5-memento):** Captures and restores an object's internal state without violating encapsulation.
+* **🔴[Observer](#6-observer):** Defines a subscription mechanism to notify multiple objects of state changes.
+* **🔴[State](#7-state):** Permits an object to alter its behavior when its internal state changes.
+* **🔴[Strategy](#8-strategy):** Encapsulates interchangeable algorithms behind a single interface to swap them
   at runtime.
-* **🔴[Template Method](#9-template-method-critical):** Defines the skeleton of an algorithm in a base class, delegating
+* **🔴[Template Method](#9-template-method):** Defines the skeleton of an algorithm in a base class, delegating
   specific steps to subclasses.
-* **🟡[Visitor](#10-visitor-fringe):** Separates an algorithm from the object structure on which it operates.
+* **🟡[Visitor](#10-visitor):** Separates an algorithm from the object structure on which it operates.
 
 ---
 
 ## Creational Patterns
 
-### 1. Factory Method `[CRITICAL]`
+### 1. Factory Method <pill red>Critical</pill>
 
 Provides an interface for object creation in a superclass while allowing subclasses to alter the type of objects that
 are instantiated.
@@ -99,10 +103,9 @@ class SquareFactory extends ShapeFactory {
 }
 
 ```
-
 ---
 
-### 2. Abstract Factory `[CRITICAL]`
+### 2. Abstract Factory <pill red>Critical</pill>
 
 Enables the creation of families of related objects without specifying their concrete classes.  
 Think of it as a factory of factories operating across multiple dimensions (e.g., cross-platform UI suites).
@@ -175,10 +178,9 @@ def build_ui(factory: GUIFactory):
 build_ui(WinFactory())
 
 ```
-
 ---
 
-### 3. Builder `[MODERATE]`
+### 3. Builder <pill orange>Moderate</pill>
 
 Separates complex object construction from its representation, allowing the same construction process to create
 different configurations step-by-step.
@@ -249,10 +251,9 @@ Computer comp = new Computer.ComputerBuilder("500 GB", "16 GB")
         .build();
 
 ```
-
 ---
 
-### 4. Prototype `[FRINGE]`
+### 4. Prototype <pill yellow>Fringe</pill>
 
 Allows copying existing objects without making client code dependent on their explicit concrete classes.
 
@@ -301,10 +302,9 @@ class Rectangle extends Shape {
 }
 
 ```
-
 ---
 
-### 5. Singleton `[CRITICAL]`
+### 5. Singleton <pill red>Critical</pill>
 
 Ensures a class has only one global instance while providing a unified access point to it.
 
@@ -326,12 +326,11 @@ public class DatabaseConnection {
 }
 
 ```
-
 ---
 
 ## Structural Patterns
 
-### 1. Adapter `[CRITICAL]`
+### 1. Adapter <pill red>Critical</pill>
 
 Converts the interface of a class into another interface expected by the client. Enables incompatible interfaces to work
 together.
@@ -365,10 +364,9 @@ class MediaAdapter implements MediaPlayer {
 }
 
 ```
-
 ---
 
-### 2. Bridge `[FRINGE]`
+### 2. Bridge <pill yellow>Fringe</pill>
 
 Decouples a high-level abstraction from its low-level implementation, allowing both hierarchies to develop independently
 via delegation.
@@ -444,10 +442,9 @@ public class RemoteControl {
 }
 
 ```
-
 ---
 
-### 3. Composite `[MODERATE]`
+### 3. Composite <pill orange>Moderate</pill>
 
 Composes objects into tree structures to represent part-whole hierarchies. Enables clients to treat individual objects
 and compositions uniformly.
@@ -496,10 +493,9 @@ public class Main {
 }
 
 ```
-
 ---
 
-### 4. Decorator `[MODERATE]`
+### 4. Decorator <pill orange>Moderate</pill>
 
 Attaches additional responsibilities to an object dynamically. Provides a flexible alternative to subclassing for
 extending functionality.
@@ -518,7 +514,6 @@ Coffee drink = new SugarPump(
                 )
         );
 ```
-
 Useful here: `new BufferedReader(new GZIPInputStream(new FileInputStream(file))))`
 
 ```java
@@ -558,10 +553,9 @@ class Milk extends CoffeeDecorator {
 }
 
 ```
-
 ---
 
-### 5. Facade `[MODERATE]`
+### 5. Facade <pill orange>Moderate</pill>
 
 Provides a simplified interface to a complex subsystem of classes, library, or framework.
 
@@ -598,17 +592,16 @@ public class Main {
 }
 
 ```
-
 ---
 
-### 6. Flyweight `[FRINGE]`
+### 6. Flyweight <pill yellow>Fringe</pill>
 
 Reduces memory usage by sharing common constant parts of state across multiple instances instead of keeping identical
 data inside each object.
 
 ---
 
-### 7. Proxy `[MODERATE]`
+### 7. Proxy <pill orange>Moderate</pill>
 
 Provides a placeholder or surrogate control layer for another object to inspect, log, cache, or control access to it.
 
@@ -636,19 +629,20 @@ class Proxy implements Subject {
 }
 
 ```
-
 ---
 
 ## Behavioral Patterns
 
-### 1. Chain of Responsibility `[CRITICAL]`
+### 1. Chain of Responsibility <pill red>Critical</pill>
 
 Passes requests along a sequential chain of potential handlers until one processes the request. (e.g., Spring Security
 Filters).
 
+![Chain of responsibility](media/chain-of-responsibility.png)
+
 ---
 
-### 2. Command `[CRITICAL]`
+### 2. Command <pill red>Critical</pill>
 
 Encapsulates a request as an independent object, parameterizing clients with different requests, queueing executions,
 and enabling undo operations.
@@ -705,27 +699,39 @@ public class Main {
 }
 
 ```
-
 * **Trade-off:** Decouples invokers from receivers but increases class proliferation (a separate class per command
   action).
 
 ---
 
-### 3. Iterator `[CRITICAL]`
+### 3. Iterator <pill red>Critical</pill>
 
 Provides a uniform strategy to access elements of an aggregate collection sequentially without exposing its underlying
 internal representation.
 
 ---
 
-### 4. Mediator `[MODERATE]`
+### 4. Mediator <pill orange>Moderate</pill>
 
 Restricts direct communications between objects by forcing all collaboration to route through a single mediator
 component thus removing N to N coupling, channeling flow of data through mediator
 
+<cards columns="2">
+<card title="Without a mediator">
+
+![Components talking to each other directly](media/mediator-without.png)
+
+</card>
+<card title="With a mediator">
+
+![Components talking through a mediator](media/mediator-with.png)
+
+</card>
+</cards>
+
 ---
 
-### 5. Memento `[FRINGE]`
+### 5. Memento <pill yellow>Fringe</pill>
 
 Captures and externalizes an object's internal state so that it can be restored later without violating encapsulation (
 used for undo operations).
@@ -733,7 +739,7 @@ Basically you pass in a nested class which holds the Stack/Array of changes.
 
 ---
 
-### 6. Observer `[CRITICAL]`
+### 6. Observer <pill red>Critical</pill>
 
 Defines a one-to-many dependency relationship so that when one object changes state, all registered dependents are
 notified automatically (Publisher/Subscriber model).
@@ -745,7 +751,7 @@ notified automatically (Publisher/Subscriber model).
 
 ---
 
-### 7. State `[CRITICAL]`
+### 7. State <pill red>Critical</pill>
 
 Allows an object to alter its behavior when its internal state changes, making it appear as if the object changed its
 class. Replaces conditional statements (`if/else`, `switch`) with polymorphic state objects.
@@ -792,13 +798,12 @@ class LightSwitch {
 }
 
 ```
-
 * **Transition Ownership:** Transitions can reside either within **Concrete States** (self-transitioning) or within the
   **Context** class.
 
 ---
 
-### 8. Strategy `[CRITICAL]`
+### 8. Strategy <pill red>Critical</pill>
 
 Defines a family of interchangeable algorithms, encapsulates each one, and makes them plug-and-playable at runtime.
 
@@ -844,10 +849,9 @@ public class Main {
 }
 
 ```
-
 ---
 
-### 9. Template Method `[CRITICAL]`
+### 9. Template Method <pill red>Critical</pill>
 
 Defines the invariant step framework of an algorithm in a base class method while allowing subclasses to override
 specific step implementations.
@@ -876,15 +880,14 @@ abstract class DataMiner {
 }
 
 ```
-
 * **Limitation:** Creates tight inheritance coupling between the base class contract and extending subclasses.
 
 ---
 
-### 10. Visitor `[FRINGE]`
+### 10. Visitor <pill yellow>Fringe</pill>
 
 Separates algorithms from the objects on which they operate by passing visitor objects into element structure nodes.
 
-```
+```text
 
 ```

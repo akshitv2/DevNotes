@@ -1,3 +1,9 @@
+---
+icon: rotate-ccw
+---
+
+# System Design Revision
+
 ## Design Patterns
 
 * **Creational**: Singleton, Factory, Abstract Factory, Builder, Prototype

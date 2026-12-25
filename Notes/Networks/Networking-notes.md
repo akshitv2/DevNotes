@@ -1,7 +1,5 @@
 ---
-parent: Networks
-nav_order: 2
-layout: default
+icon: network
 ---
 
 # Theory
@@ -39,22 +37,23 @@ balancer" — see Section 6).
 As data moves **down** the stack on the sender side, each layer wraps ("encapsulates") the data from the layer above it
 with its own header (and sometimes trailer):
 
-```
+```text
 Application data
    -> [TCP header | data]                     (Segment)
       -> [IP header | TCP header | data]       (Packet)
          -> [Ethernet header | IP header | TCP header | data | Ethernet trailer/FCS]  (Frame)
             -> bits on the wire
 ```
-
 On the receiving side, this is reversed layer by layer ("decapsulation") — each layer strips its header, reads the
 addressing/control info relevant to it, and passes the payload up to the next layer. This is why a switch only needs to
 look at Layer 2 (MAC), a router only needs Layer 3 (IP), and a load balancer/proxy at L7 needs to fully reassemble and
 read up to the HTTP layer.
 
-**Why this matters practically:** understanding encapsulation explains overhead (each header adds bytes, which is why
+<callout type="important" title="Why this matters practically">
+understanding encapsulation explains overhead (each header adds bytes, which is why
 MTU/MSS matters — see 1.3), and explains why an L4 load balancer is faster/cheaper than an L7 load balancer: L4 only has
 to inspect IP/TCP headers, while L7 must terminate and parse the full HTTP request.
+</callout>
 
 ### 1.3 What happens at each layer
 
@@ -146,9 +145,9 @@ commonly tested networking topics at any level, so it's worth knowing cold.
    `www.example.com`.
 2. The recursive resolver does the legwork on the client's behalf, performing a series of **iterative** queries:
 
-- Ask a **root server** → gets referred to the `.com` **TLD server**.
-- Ask the TLD server → gets referred to `example.com`'s **authoritative nameserver**.
-- Ask the authoritative nameserver → gets the actual `A`/`AAAA` record.
+   - Ask a **root server** → gets referred to the `.com` **TLD server**.
+   - Ask the TLD server → gets referred to `example.com`'s **authoritative nameserver**.
+   - Ask the authoritative nameserver → gets the actual `A`/`AAAA` record.
 
 3. The recursive resolver caches the result (per the record's TTL) and returns it to the client.
 
@@ -196,6 +195,15 @@ solves; deep protocol mechanics are rarely interview-tested at SDE-2/3.
 2. Server → Client: `SYN-ACK` (acknowledges client's SYN, sends its own SYN)
 3. Client → Server: `ACK` (acknowledges server's SYN)
 
+```mermaid
+sequenceDiagram
+  participant C as Client
+  participant S as Server
+  C->>S: SYN
+  S->>C: SYN-ACK
+  C->>S: ACK
+  Note over C,S: ESTABLISHED
+```
 After this, both sides agree on initial sequence numbers and the connection is `ESTABLISHED`. This handshake is also why
 TCP has inherent connection-setup latency (1 RTT before any data flows) — a major motivating factor for HTTP/2
 connection reuse, TLS session resumption, and QUIC's 0-RTT (see 3.5 and Section 4/5).
@@ -230,8 +238,8 @@ connection reuse, TLS session resumption, and QUIC's 0-RTT (see 3.5 and Section 
 
 **Retransmission, timeouts, RTT estimation:**
 
-- TCP tracks RTT continuously (via timestamps on ACKed segments) and computes a **dynamic retransmission timeout (RTO)
-  ** — not a fixed value — using smoothed RTT and RTT variance (Jacobson's algorithm).
+- TCP tracks RTT continuously (via timestamps on ACKed segments) and computes a **dynamic retransmission timeout (RTO)**
+   — not a fixed value — using smoothed RTT and RTT variance (Jacobson's algorithm).
 - **Fast retransmit**: if the sender gets 3 duplicate ACKs (receiver repeatedly ACKing the same byte, signaling a gap),
   it retransmits immediately rather than waiting for the full timeout.
 
@@ -398,8 +406,8 @@ REST (Representational State Transfer) is a set of architectural constraints, no
 
 ### 4.4 WebSockets
 
-- Starts as a normal HTTP request with an `Upgrade: websocket` header; if the server agrees, the HTTP connection is *
-  *upgraded in place** to a persistent, full-duplex WebSocket connection over the same underlying TCP socket (no new
+- Starts as a normal HTTP request with an `Upgrade: websocket` header; if the server agrees, the HTTP connection is
+  **upgraded in place** to a persistent, full-duplex WebSocket connection over the same underlying TCP socket (no new
   connection is opened).
 - Starts off on http but moves to straight TCP
 - Once upgraded, either side can push messages at any time — unlike HTTP's strict request/response model.
@@ -509,13 +517,23 @@ still used colloquially) provides **confidentiality, integrity, and authenticati
 
 Putting it together for "what happens when you visit `https://example.com`":
 
-1. DNS resolution (Section 2.5) → get the server's IP.
-2. TCP handshake (Section 3.1) — or QUIC's combined handshake if HTTP/3.
-3. TLS handshake (above) — establishes an encrypted channel and authenticates the server (and optionally the client).
-4. HTTP request/response flows **inside** the encrypted TLS channel — this is why TLS is described as "sitting between"
-   the transport and application layers (roughly OSI's presentation layer).
-5. Connection is reused for subsequent requests (persistent connections / HTTP/2 multiplexing) to avoid repeating the
-   handshake cost.
+<steps>
+<step title="DNS resolution">
+DNS resolution (Section 2.5) → get the server's IP.
+</step>
+<step title="TCP handshake">
+TCP handshake (Section 3.1) — or QUIC's combined handshake if HTTP/3.
+</step>
+<step title="TLS handshake">
+TLS handshake (above) — establishes an encrypted channel and authenticates the server (and optionally the client).
+</step>
+<step title="HTTP exchange">
+HTTP request/response flows **inside** the encrypted TLS channel — this is why TLS is described as "sitting between" the transport and application layers (roughly OSI's presentation layer).
+</step>
+<step title="Connection reuse">
+Connection is reused for subsequent requests (persistent connections / HTTP/2 multiplexing) to avoid repeating the handshake cost.
+</step>
+</steps>
 
 ### 5.3 Common attacks & mitigations
 
@@ -528,8 +546,8 @@ Putting it together for "what happens when you visit `https://example.com`":
 - **DDoS (Distributed Denial of Service)** — categorized by which layer they target:
     - **Volumetric**: simply overwhelm bandwidth (e.g., UDP/DNS/NTP amplification floods). Mitigation: upstream
       scrubbing centers, Anycast to spread load across many edge locations (Section 6).
-    - **Protocol attacks**: exploit protocol behavior to exhaust server/network resources (classic example: **SYN flood
-      **, below).
+    - **Protocol attacks**: exploit protocol behavior to exhaust server/network resources (classic example: **SYN flood**
+      , below).
     - **Application-layer**: mimic legitimate requests but at high volume to exhaust application resources (e.g.,
       hammering an expensive search endpoint). Mitigation: rate limiting (Section 7.4), WAFs, behavioral/bot detection.
 - **SYN flood**: attacker sends many `SYN` packets (often with spoofed source IPs) and never completes the handshake,
@@ -1054,8 +1072,8 @@ citing the specific mechanism (e.g., "WebSockets because the server needs to pus
 
 ### 12.4 Designing rate limiters & API gateways at scale
 
-- At small scale, an in-process rate limiter (Section 7.7's algorithms) is enough; at scale, rate limiting needs to be *
-  *coordinated across many gateway/API instances**, which usually means the counters live in a shared, fast store (e.g.,
+- At small scale, an in-process rate limiter (Section 7.7's algorithms) is enough; at scale, rate limiting needs to be
+  **coordinated across many gateway/API instances**, which usually means the counters live in a shared, fast store (e.g.,
   Redis) rather than each instance's local memory — otherwise a client could exceed the intended global limit by simply
   getting load-balanced across many instances that each think they're under budget.
 - Distributed rate limiting introduces its own tradeoffs: a strictly accurate global counter requires a round trip to

@@ -1,8 +1,8 @@
 ---
-parent: System Design
-layout: default
-title: Components
+icon: boxes
 ---
+
+# System Components
 
 ## Open Systems Interconnection Model
 
@@ -12,7 +12,7 @@ title: Components
 - Real-world Internet networking is based largely on the *TCP/IP model*, which does not maintain separate Session and
   Presentation layers.
 
-# OSI Model Layers
+## OSI Model Layers
 
 | Layer | Name             | Primary Function                                                                                                                       | Common Protocols / Technologies                  | Key Concepts & Examples                                                                                                                                                                                                                                                                                    |
 |------:|------------------|----------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -24,7 +24,7 @@ title: Components
 | **2** | **Data Link**    | Provides frame-based, node-to-node delivery over a single network link or segment.                                                     | Ethernet (802.3), Wi-Fi (802.11), PPP, ARP*      | Handles **frames**, MAC addressing, and access to the local network medium. Provides delivery between directly connected nodes.                                                                                                                                                                            |
 | **1** | **Physical**     | Transmits raw bits over a physical medium.                                                                                             | Copper (Cat6), fiber optics, RF, hubs, repeaters | Defines the **electrical, mechanical, and signaling characteristics** of physical communication: voltages, connectors, frequencies, cables, and transmission of `0`s and `1`s.                                                                                                                             |
 
-# TCP/IP Model
+## TCP/IP Model
 
 The **TCP/IP model** is the practical protocol architecture underlying the modern Internet. It is commonly represented
 as a **4-layer model**, combining some of the responsibilities separated into distinct layers in the OSI model.
@@ -38,27 +38,28 @@ as a **4-layer model**, combining some of the responsibilities separated into di
 
 ## Core Architectural Components
 
-1. ### DNS
-    - Domain Name System (Base-level DNS) distributed hierarchical database (with each layer consisting of thousands of
-      servers) that translates human-readable url into
-      machine IP address
-    - **Hierarchy**:
-        - **Root Nameservers** (.): Top of hierarchy, 13 worldwide containing same data for redundancy, link to TLD. Our
-          device routes to the closest one (in terms of network hops)
-        - **Top Level Domain (TLD) Nameservers**: Maintain records for all domains under their extension, point to the
-          Authoritative server  (for e.g. only one tld for .com)
-        - **Authoritative Server**: Hold the actual DNS records mapping the domain to the IP address
-    - Resolution Flow:
-        - The client (browser/OS) asks the **Recursive Resolver** e.g. 8.8.8.8 checks cache first else polls the
-          hierarchy step by step
-    - Note: When we set DNS on device manually we choose a different resolver than our ISPs
-        - If you use a poorly distributed IP resolver it can break all geo-routing and cdn optimization by routing you
-          to IPs far away
-    - **Geographical / Latency-Based Routing**: Smart DNS providers look at the incoming resolver's IP and return record
-      pointing to the data center physically closest to user.<br> If you use a poorly distributed IP resolver it can
-      break all geo-routing optimization by routing to far away IPs
+### DNS
 
-### 2. Load Balancer:
+- Domain Name System (Base-level DNS) distributed hierarchical database (with each layer consisting of thousands of
+  servers) that translates human-readable url into
+  machine IP address
+- **Hierarchy**:
+    - **Root Nameservers** (.): Top of hierarchy, 13 worldwide containing same data for redundancy, link to TLD. Our
+      device routes to the closest one (in terms of network hops)
+    - **Top Level Domain (TLD) Nameservers**: Maintain records for all domains under their extension, point to the
+      Authoritative server  (for e.g. only one tld for .com)
+    - **Authoritative Server**: Hold the actual DNS records mapping the domain to the IP address
+- Resolution Flow:
+    - The client (browser/OS) asks the **Recursive Resolver** e.g. 8.8.8.8 checks cache first else polls the
+      hierarchy step by step
+- Note: When we set DNS on device manually we choose a different resolver than our ISPs
+    - If you use a poorly distributed IP resolver it can break all geo-routing and cdn optimization by routing you
+      to IPs far away
+- **Geographical / Latency-Based Routing**: Smart DNS providers look at the incoming resolver's IP and return record
+  pointing to the data center physically closest to user. If you use a poorly distributed IP resolver it can
+  break all geo-routing optimization by routing to far away IPs
+
+### Load Balancer:
 
 - Acts as reverse proxy to distribute incoming network across a cluster of servers to optimize resource utilization,
   maximize throughput, fault tolerance and remove bottleneck on one server
@@ -85,7 +86,7 @@ as a **4-layer model**, combining some of the responsibilities separated into di
     2. Reverse Proxy: Sits in front of multiple servers taking requests and routes to appropriate backend server.
        Clients do not know which specific backend server handle their request
 
-### 3. API Gateway:
+### API Gateway:
 
 - Acts as single entry point ( reverse proxy) for defined set of microservices handling north-south traffic i.e. client
   to service
@@ -98,7 +99,7 @@ as a **4-layer model**, combining some of the responsibilities separated into di
     - Others: Rate Limiting, Load balancing, Circuit Breaker (If a service is failing can stop calls to it to prevent
       further overwhelming)
 
-### 3. Service Mesh:
+### Service Mesh:
 
 - Dedicated infra layer for handling calls in distributed microservice architecture; Manages service-to-service (
   east-west) communication
@@ -111,7 +112,7 @@ as a **4-layer model**, combining some of the responsibilities separated into di
     - Control Plane: Central management component: Injects config into data plane which is then used at data plane. This
       way it doesn't intercept calls but lets data plane implement the rules it injects
 
-### 4. CDN
+### CDN
 
 - Geographically dispersed servers used to deliver static contentt that cache static content like images videos css js,
   they are critical for reducing latency, offloading traffic from origin servers, and mitigating DDoS attacks.
@@ -135,7 +136,7 @@ as a **4-layer model**, combining some of the responsibilities separated into di
 - Set appropriate cache expiry to reduce refetching, but still be fresh
 - Fallback: CDNs can fail, clients should have ability to connect to origin if they do
 
-### 5. Rate Limiter:
+### Rate Limiter:
 
 - //todo Definition
 - Hard vs soft rate limiting.
@@ -174,14 +175,14 @@ as a **4-layer model**, combining some of the responsibilities separated into di
     - Sticky session
     - Shared Redis Cache
 
-### 7. Base 64 Encoding
+### Base 64 Encoding
 
 Way of representing binary data using only ordinary text characters by changing them from bytes(0-255) to base 64.
 **Base64 is encoding, not encryption.**  
 Does this by grouping the bits into 6-bit chunks instead of 8-bit chunks, thus making each 6 bit mappable to 64.
 `01000011 01100001 01110100` -> `010000 110110 000101 110100`
 
-### 8. Base 62 Encoding
+### Base 62 Encoding
 
 Base62 encoding is similar in spirit to Base64: it converts data into a string using a fixed set of characters using
 base of 62 only using (lowercase + uppercase + numbers 26+26+10 = **62**).   
@@ -192,10 +193,10 @@ very well
 - Note: Base64 is generally designed to encode arbitrary binary data, Base62 is often used to encode integers/IDs into
   compact strings which are url safe often used in **URL shortener**
 
-### 9. Hash Functions
+### Hash Functions
 
-A hash function maps arbitrary-sized data to a fixed-size string or numerical value called hash or digest *
-*deterministically**.  
+A hash function maps arbitrary-sized data to a fixed-size string or numerical value called hash or digest
+**deterministically**.  
 Uses: Data partitioning & routing (by hashing to same cluster), Hash table O(1) Lookup, Integrity & Deduplication (MD5
 comparison), probabilistic checks (bloom filters)  
 A **cryptographic hash function** is designed so that an attacker should have a very hard time finding relationships
@@ -205,7 +206,7 @@ attackers.
 
 | **Category**                                                                    | **Algorithm / Function**   | **Best Used For**                                                                    | **Primary Traits**                                                                                                                                              |
 |---------------------------------------------------------------------------------|----------------------------|--------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Non-Cryptographic**  <br>       (Prioritize extreme speed & low CPU overhead) | **MurmurHash (v2 / v3)**   | High-performance hash maps, Bloom Filters, Cassandra / Solr partitioning             | Fast execution, uniform distribution, non-cryptographic                                                                                                         |
+| **Non-Cryptographic** (Prioritize extreme speed & low CPU overhead) | **MurmurHash (v2 / v3)**   | High-performance hash maps, Bloom Filters, Cassandra / Solr partitioning             | Fast execution, uniform distribution, non-cryptographic                                                                                                         |
 |                                                                                 | **xxHash**                 | In-memory engines (Redis, RocksDB), fast checksums, network packet hashing           | Extremely fast; optimized for modern CPUs                                                                                                                       |
 |                                                                                 | **CityHash / FarmHash**    | Large-scale string hashing, search indexes, distributed systems                      | Optimized for short/medium strings and modern hardware                                                                                                          |
 | **Cryptographic / Legacy**                                                      | **MD5**                    | Legacy checksums, non-security file identification, compatibility with older systems | 128-bit output, very fast, **cryptographically broken due to collision attacks**; should not be used for passwords, signatures, or security-sensitive integrity |
@@ -213,7 +214,7 @@ attackers.
 | **Cryptographic**                                                               | **BLAKE3**                 | File checksums, object-storage deduplication, modern secure pipelines                | Very fast, parallelizable, modern cryptographic design                                                                                                          |
 | **Password Hashing**                                                            | **bcrypt / Argon2**        | User password hashing and verification                                               | Intentionally slow; designed to resist brute-force and GPU attacks                                                                                              |
 
-### 10. Unique ID Generation
+### Unique ID Generation
 
 ### UUID (Universally Unique Identifier)
 
@@ -229,7 +230,7 @@ Contains Millisecond timestamp relative to a custom epoch + Machine/Worker ID (u
 
 ### NanoID
 
-### 11. WebHooks
+### WebHooks
 
 An automated HTTP callback that sends real-time data from one application to another whenever a specific event occurs.
 Unlike traditional APIs where you must repeatedly query (poll) a server for updates, webhooks automatically push data as
@@ -240,15 +241,15 @@ soon as an event happens.
 3. Payload Delivery: Source system calls your server (simply source server calls your server)
 4. Action: Your server receives the HTTP POST request and returns a 200 OK
 
-### 6. Performance Metrics
+### Performance Metrics
 
 Describing Performance:
 
 1. Latency
     - Latency is the time it takes for a single request to travel from the source to the destination and return a
       response.
-    - If you click a button on a website, and it takes $200\text{ ms}$ for the page to load, the latency
-      is $200\text{ ms}$.
+    - If you click a button on a website, and it takes `200 ms` for the page to load, the latency
+      is `200 ms`.
     - Goal: Lower is better (low latency means a faster response).
     - For most response times we use percentiles over average, p95, p99, p999 being common describing % users
       time taken avg
@@ -259,17 +260,17 @@ Describing Performance:
 2. Throughput (Capacity)
     - Throughput is the number of actions, requests, or data units a system can process within a specific timeframe.
     - It measures volume or capacity.
-    - Unit of measurement: Requests per second ($RPS$), queries per second ($QPS$), or bits per second ($bps$).
+    - Unit of measurement: Requests per second (`RPS`), queries per second (`QPS`), or bits per second (`bps`).
 
-### 7. Cap Theorem
+### Cap Theorem
 
-[Read Here](../1_DBMS/Basics.md#10-cap-theorem)
+[Read Here](../DBMS/Content.md#81-cap-theorem)
 
-### 8. Consistency
+### Consistency
 
-[Read Here](../1_DBMS/Basics.md#11-consistency)
+[Read Here](../DBMS/Content.md#82-consistency-models-quorum)
 
-### 9. In-memory data store (Caching):
+### In-memory data store (Caching):
 
 - DBMS that relies primarily on main memory (RAM) for data storage
     - Opposed to traditional mediums which store in HDD/SSD
@@ -278,70 +279,76 @@ Describing Performance:
 
 While both are premier in-memory engines, their underlying architectures and capabilities differ significantly:
 
-- ### Redis (Remote Dictionary Server)
-    - Data Structures: Supports more than simple key-value pairs including Strings, Hashes, Lists, Sets, Sorted Sets etc
-    - Persistence: Offers durability through **RDB** (Redis Database - point-in-time snapshots) and **AOF** (Append Only
-      File - log of every write operation).
-    - High Availability: Built-in replication, Redis Sentinel (automatic failover), and Redis Cluster (horizontal
-      sharding).
+### Redis (Remote Dictionary Server)
 
-- ### Memcached
-    - Data Structures: Strictly a pure key-value store, no complex datatypes
-    - Memory Allocation: Utilizes a **Slab Allocator** to combat memory fragmentation. It allocates large chunks of
-      memory (Slabs) pre-carved into smaller slots (Slab Classes) of fixed sizes, reducing the overhead of continuous
-      dynamic memory allocation (`malloc`/`free`).
-    - Persistence & Topology: Restarting process wipes the dataset. Does not natively support replication or clustering
+- Data Structures: Supports more than simple key-value pairs including Strings, Hashes, Lists, Sets, Sorted Sets etc
+- Persistence: Offers durability through **RDB** (Redis Database - point-in-time snapshots) and **AOF** (Append Only
+  File - log of every write operation).
+- High Availability: Built-in replication, Redis Sentinel (automatic failover), and Redis Cluster (horizontal
+  sharding).
+
+### Memcached
+
+- Data Structures: Strictly a pure key-value store, no complex datatypes
+- Memory Allocation: Utilizes a **Slab Allocator** to combat memory fragmentation. It allocates large chunks of
+  memory (Slabs) pre-carved into smaller slots (Slab Classes) of fixed sizes, reducing the overhead of continuous
+  dynamic memory allocation (`malloc`/`free`).
+- Persistence & Topology: Restarting process wipes the dataset. Does not natively support replication or clustering
 
 ---
 
 ## 2. Caching Strategies
 
-- ### Cache-Aside (Lazy Loading)
+### Cache-Aside (Lazy Loading)
 
-    - Process:
-        1. The application queries the cache.
-        2. **Cache Hit:** Data is returned directly to the client.
-        3. **Cache Miss:**App queries DB, writes returned data to cache for future requests, and returns to client.
+- Process:
+    1. The application queries the cache.
+    2. **Cache Hit:** Data is returned directly to the client.
+    3. **Cache Miss:**App queries DB, writes returned data to cache for future requests, and returns to client.
 
-      -🟢 Resilient to cache failures; optimal memory usage (only requested data is cached).
-      -🔴 Cache miss penalty on the first request;
-      -🔴 Risk of stale data if db updated in background
+  -🟢 Resilient to cache failures; optimal memory usage (only requested data is cached).
+  -🔴 Cache miss penalty on the first request;
+  -🔴 Risk of stale data if db updated in background
 
-        - **Cache Stampede (Thundering Herd Problem):** A systemic failure that occurs when a highly popular cache key
-          expires,
-          causing massive numbers of concurrent application threads to simultaneously hit the backing database.
+    - **Cache Stampede (Thundering Herd Problem):** A systemic failure that occurs when a highly popular cache key
+      expires,
+      causing massive numbers of concurrent application threads to simultaneously hit the backing database.
 
-- ### Write-Through
+### Write-Through
 
-    - The cache acts as the primary data interface.
-    - When updated, app writes to cache which writes synchronously to DB
+- The cache acts as the primary data interface.
+- When updated, app writes to cache which writes synchronously to DB
 
-      -🟢 Data consistency between cache and database guaranteed
-      -🔴 High write latency: every write requires a synchronous dual-write to memory and disk.
+  -🟢 Data consistency between cache and database guaranteed
+  -🔴 High write latency: every write requires a synchronous dual-write to memory and disk.
 
-- ### Write-Back (Write-Behind)
+### Write-Back (Write-Behind)
 
-    - App writes data only to cache which acknowledges
-    - Cache asynchronously flushes these updates to the database in batches or after a delay.
-    - 🟢 Extremely low write latency and high write throughput, shielding the database from write spikes.
-    - 🔴 Risk of data loss. If in-memory layer crashes flush completes, updates are permanently lost.
+- App writes data only to cache which acknowledges
+- Cache asynchronously flushes these updates to the database in batches or after a delay.
+- 🟢 Extremely low write latency and high write throughput, shielding the database from write spikes.
+- 🔴 Risk of data loss. If in-memory layer crashes flush completes, updates are permanently lost.
 
 ---
 
-- ## 3. Cache Eviction Policies
-    - When RAM reaches its capacity limit, the engine must evict existing keys to accommodate incoming data
-    - Policies:
-    - ### LRU (Least Recently Used)
-        - Tracks the *age* of access. Evicts keys not used for longest time
-            - Note: Implementation: Often done in Redis by sampling a small pool of keys and evicting from them instead
-              of heavy
-              global list of keys
+### Cache Eviction Policies
 
-    - ### LFU (Least Frequently Used)
-        - Tracks *frequency* of access.
-            - Evicts keys with the lowest counter of hits, regardless of how recently they were touched.
-            - **Implementation:** Redis implements this using a logarithmic counter per key alongside a decay time
-              interval.
-                - Counter decays automatically if key isn't requested, evicting old, historically popular keys
+- When RAM reaches its capacity limit, the engine must evict existing keys to accommodate incoming data
+- Policies:
 
-### 14. 
+#### LRU (Least Recently Used)
+
+- Tracks the *age* of access. Evicts keys not used for longest time
+    - Note: Implementation: Often done in Redis by sampling a small pool of keys and evicting from them instead
+      of heavy
+      global list of keys
+
+#### LFU (Least Frequently Used)
+
+- Tracks *frequency* of access.
+    - Evicts keys with the lowest counter of hits, regardless of how recently they were touched.
+    - **Implementation:** Redis implements this using a logarithmic counter per key alongside a decay time
+      interval.
+        - Counter decays automatically if key isn't requested, evicting old, historically popular keys
+
+### 

@@ -1,7 +1,5 @@
 ---
-parent: System Design
-nav_order: 2
-layout: default
+icon: radio-tower
 ---
 
 # Communication Protocols
@@ -73,8 +71,13 @@ SMTP, TCP, etc.) and relies on WSDL (Web Services Description Language) to defin
 An architectural style (not a protocol) designed around network resources, typically built on top of HTTP.  
 Utilizes standard HTTP methods for CRUD operations: `GET` (Retrieve), `POST` (Create), `PUT` (Update/Replace), `PATCH` (
 Partial Update), and `DELETE`. Typically, uses standard on JSON payloads.
-**Note:** HTTP $\neq$ REST. REST is a paradigm with strict architectural constraints. Raw HTTP calls can be stateful,
+
+<callout type="note" title="Note">
+HTTP ≠ REST. REST is a paradigm with strict architectural constraints. Raw HTTP calls can be stateful,
 and protocols like SOAP or RPC frequently run over HTTP without adhering to REST principles.
+</callout>
+
+![REST API model](media/rest-api-model.png)
 
 **Core Architectural Constraints:**
 
@@ -127,7 +130,6 @@ operations, and data mutations.
       createUser(username: String!, email: String!): User!
     }
 ```
-
 * **Example Query & Response:**
     * **Client Query:**
         ```graphql

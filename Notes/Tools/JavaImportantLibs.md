@@ -1,8 +1,5 @@
 ---
-parent: Tools
-nav_order: 2
-layout: default
-title: Java Libs
+icon: package
 ---
 
 # Java Libraries — Interview Notes
@@ -20,7 +17,9 @@ title: Java Libs
 - **Iterator vs ListIterator**: ListIterator supports bidirectional traversal and element replacement.
 - **Fail-fast vs fail-safe iterators**: ArrayList/HashMap iterators throw `ConcurrentModificationException` if modified during iteration; `CopyOnWriteArrayList`/`ConcurrentHashMap` iterators are fail-safe (snapshot or weakly consistent).
 
-**Common interview questions**: HashMap internal working, difference between HashMap/Hashtable/ConcurrentHashMap, how HashMap handles collisions, ArrayList vs LinkedList performance trade-offs, how to make a collection thread-safe.
+<callout type="question" title="Common interview questions">
+HashMap internal working, difference between HashMap/Hashtable/ConcurrentHashMap, how HashMap handles collisions, ArrayList vs LinkedList performance trade-offs, how to make a collection thread-safe.
+</callout>
 
 ---
 
@@ -37,7 +36,9 @@ title: Java Libs
 - **Locks (`ReentrantLock`, `ReadWriteLock`)**: more flexible than `synchronized` — supports tryLock, fairness policy, interruptible locking.
 - **AtomicInteger / AtomicLong / AtomicReference**: lock-free thread-safe operations using CAS (compare-and-swap).
 
-**Common interview questions**: How does ConcurrentHashMap achieve thread safety without locking the whole map? Explain CompletableFuture chaining. Difference between `synchronized` and `ReentrantLock`. When to use CopyOnWriteArrayList.
+<callout type="question" title="Common interview questions">
+How does ConcurrentHashMap achieve thread safety without locking the whole map? Explain CompletableFuture chaining. Difference between `synchronized` and `ReentrantLock`. When to use CopyOnWriteArrayList.
+</callout>
 
 ---
 
@@ -49,7 +50,9 @@ title: Java Libs
 - **Preconditions**: `checkNotNull()`, `checkArgument()` for defensive programming/fail-fast validation.
 - **Functional utilities**: `Functions`, `Predicates` (largely superseded by Java 8 Streams but still asked about in legacy codebases).
 
-**Common interview questions**: Why use Guava's ImmutableList over Collections.unmodifiableList()? What problem does LoadingCache solve?
+<callout type="question" title="Common interview questions">
+Why use Guava's ImmutableList over Collections.unmodifiableList()? What problem does LoadingCache solve?
+</callout>
 
 ---
 
@@ -72,7 +75,9 @@ title: Java Libs
 - Built on top of OkHttp; supports converters (Gson, Jackson, Moshi) for automatic (de)serialization.
 - Returns `Call<T>` (sync/async) or reactive types (`Observable`, `CompletableFuture`) with adapters.
 
-**Common interview questions**: Difference between OkHttp interceptor types. Why prefer Retrofit over manual HttpClient calls? How does connection pooling improve performance?
+<callout type="question" title="Common interview questions">
+Difference between OkHttp interceptor types. Why prefer Retrofit over manual HttpClient calls? How does connection pooling improve performance?
+</callout>
 
 ---
 
@@ -99,7 +104,9 @@ title: Java Libs
 - **DOM**: loads entire XML into memory tree — easy to navigate/modify, but memory-heavy.
 - **SAX**: event-driven, streaming, low memory — but read-only, forward-only.
 
-**Common interview questions**: Jackson vs Gson trade-offs. How does Jackson handle unknown JSON fields (`@JsonIgnoreProperties(ignoreUnknown = true)`)? DOM vs SAX use cases.
+<callout type="question" title="Common interview questions">
+Jackson vs Gson trade-offs. How does Jackson handle unknown JSON fields (`@JsonIgnoreProperties(ignoreUnknown = true)`)? DOM vs SAX use cases.
+</callout>
 
 ---
 
@@ -116,7 +123,9 @@ title: Java Libs
 - Asynchronous logging via LMAX Disruptor for high throughput.
 - Note: Log4j 1.x and early Log4j 2.x had major CVEs (Log4Shell, CVE-2021-44228) — good to know for security-related discussions.
 
-**Common interview questions**: Why use SLF4J instead of directly using Logback/Log4j? What's the performance benefit of parameterized logging? What was Log4Shell and why did it happen?
+<callout type="question" title="Common interview questions">
+Why use SLF4J instead of directly using Logback/Log4j? What's the performance benefit of parameterized logging? What was Log4Shell and why did it happen?
+</callout>
 
 ---
 
@@ -139,10 +148,11 @@ title: Java Libs
 ### AssertJ
 - Fluent, chainable assertions: `assertThat(list).hasSize(3).contains("a")`. More readable than plain JUnit assertions.
 
-**Common interview questions**: Mock vs Stub vs Spy. How do you test a method with a private dependency? What's the difference between `@Mock` and `@InjectMocks`? Why use ArgumentCaptor?
+<callout type="question" title="Common interview questions">
+Mock vs Stub vs Spy. How do you test a method with a private dependency? What's the difference between `@Mock` and `@InjectMocks`? Why use ArgumentCaptor?
+</callout>
 
 ---
-
 
 ## Database & ORM
 
@@ -173,7 +183,9 @@ title: Java Libs
 - Derived query methods from method names, e.g., `findByLastNameAndAgeGreaterThan(...)`.
 - `@Query` for custom JPQL/native SQL.
 
-**Common interview questions**: Explain the N+1 problem and how to fix it. Difference between `save()` and `saveAndFlush()`. Lazy vs eager fetching trade-offs. First-level vs second-level cache. JDBC vs JPA vs Hibernate vs Spring Data — how do they relate?
+<callout type="question" title="Common interview questions">
+Explain the N+1 problem and how to fix it. Difference between `save()` and `saveAndFlush()`. Lazy vs eager fetching trade-offs. First-level vs second-level cache. JDBC vs JPA vs Hibernate vs Spring Data — how do they relate?
+</callout>
 
 ---
 
@@ -192,7 +204,9 @@ title: Java Libs
 ### Guice
 - Lightweight DI framework by Google. Uses `@Inject` annotation and `Module`/`Binder` for wiring — less "magic"/convention-based than Spring, more explicit.
 
-**Common interview questions**: Constructor vs field injection — why is constructor preferred? What is a Spring bean lifecycle (instantiate → populate properties → `@PostConstruct` → ready → `@PreDestroy`)? Explain AOP with a real example (e.g., `@Transactional`).
+<callout type="question" title="Common interview questions">
+Constructor vs field injection — why is constructor preferred? What is a Spring bean lifecycle (instantiate → populate properties → `@PostConstruct` → ready → `@PreDestroy`)? Explain AOP with a real example (e.g., `@Transactional`).
+</callout>
 
 ---
 
@@ -215,7 +229,9 @@ title: Java Libs
 - **Servlets**: `HttpServlet`, lifecycle (`init`, `service`, `destroy`), `doGet`/`doPost`.
 - **JSP**: mostly legacy now, replaced by templating engines (Thymeleaf) or frontend frameworks + REST APIs.
 
-**Common interview questions**: What happens when a request hits a Spring Boot app (DispatcherServlet flow)? RestTemplate vs WebClient. How does Spring Boot auto-configuration decide what beans to create? What does `@ControllerAdvice` do?
+<callout type="question" title="Common interview questions">
+What happens when a request hits a Spring Boot app (DispatcherServlet flow)? RestTemplate vs WebClient. How does Spring Boot auto-configuration decide what beans to create? What does `@ControllerAdvice` do?
+</callout>
 
 ---
 
@@ -226,7 +242,9 @@ title: Java Libs
 - **Project Reactor** (used by Spring WebFlux): `Mono` (0 or 1 result) and `Flux` (0 to N results) — the reactive types underlying Spring's non-blocking stack.
 - **Backpressure**: mechanism for a slow consumer to signal a fast producer to slow down — key differentiator between reactive streams and plain async callbacks.
 
-**Common interview questions**: Difference between `thenApply` and `thenApplyAsync`. What is backpressure and why does it matter? Mono vs Flux. When would you choose WebFlux (reactive) over traditional Spring MVC (blocking)?
+<callout type="question" title="Common interview questions">
+Difference between `thenApply` and `thenApplyAsync`. What is backpressure and why does it matter? Mono vs Flux. When would you choose WebFlux (reactive) over traditional Spring MVC (blocking)?
+</callout>
 
 ---
 
@@ -239,7 +257,9 @@ title: Java Libs
 - **Optional**: avoids null checks — `Optional.ofNullable()`, `.map()`, `.orElse()`, `.orElseThrow()`. Convention: use only as a method return type, not as a field type or method parameter.
 - **Method references**: `ClassName::staticMethod`, `object::instanceMethod`, `ClassName::new` (constructor reference).
 
-**Common interview questions**: How does `reduce()` work? Difference between `map` and `flatMap`. Why are streams lazy? When should you avoid parallel streams? Why shouldn't Optional be used as a field?
+<callout type="question" title="Common interview questions">
+How does `reduce()` work? Difference between `map` and `flatMap`. Why are streams lazy? When should you avoid parallel streams? Why shouldn't Optional be used as a field?
+</callout>
 
 ---
 
@@ -249,7 +269,9 @@ title: Java Libs
 - **Prometheus**: pull-based time-series monitoring system; scrapes `/actuator/prometheus`; paired with Grafana for dashboards; queried with PromQL.
 - **JMH (Java Microbenchmark Harness)**: the correct way to benchmark Java code — handles JIT warm-up, dead-code elimination, and other pitfalls that make naive `System.currentTimeMillis()` timing misleading.
 
-**Common interview questions**: Why can't you just time code with `System.currentTimeMillis()` to benchmark it? Push-based vs pull-based metrics collection.
+<callout type="question" title="Common interview questions">
+Why can't you just time code with `System.currentTimeMillis()` to benchmark it? Push-based vs pull-based metrics collection.
+</callout>
 
 ---
 
@@ -266,7 +288,9 @@ title: Java Libs
 - **Incremental builds & build caching**: only rebuilds what changed — generally faster than Maven on large projects.
 - Tasks are the fundamental unit of work (vs Maven's fixed lifecycle phases) — more flexible/customizable.
 
-**Common interview questions**: Maven vs Gradle trade-offs. How does Maven resolve version conflicts in transitive dependencies? What are Maven scopes and when do you use `provided`?
+<callout type="question" title="Common interview questions">
+Maven vs Gradle trade-offs. How does Maven resolve version conflicts in transitive dependencies? What are Maven scopes and when do you use `provided`?
+</callout>
 
 ---
 
@@ -283,7 +307,9 @@ title: Java Libs
 - Compile-time annotation processor that generates boilerplate: `@Getter`, `@Setter`, `@ToString`, `@EqualsAndHashCode`, `@Builder`, `@NoArgsConstructor`/`@AllArgsConstructor`, `@Data` (bundles getter/setter/toString/equals/hashCode), `@Slf4j` (injects a logger field).
 - Trade-off often discussed in interviews: faster to write, but can obscure what code is actually generated, and requires IDE plugin/annotation-processing support.
 
-**Common interview questions**: What does `@Data` actually generate? Why might a team choose *not* to use Lombok? Apache Commons vs Guava — when would you reach for one over the other?
+<callout type="question" title="Common interview questions">
+What does `@Data` actually generate? Why might a team choose *not* to use Lombok? Apache Commons vs Guava — when would you reach for one over the other?
+</callout>
 
 ---
 

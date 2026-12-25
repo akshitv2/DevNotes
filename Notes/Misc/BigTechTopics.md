@@ -1,8 +1,5 @@
 ---
-title: Topics
-nav_order: 3
-parent: Misc
-layout: default
+icon: trending-up
 ---
 
 # From Banking to Big Tech: The System Design Toolkit

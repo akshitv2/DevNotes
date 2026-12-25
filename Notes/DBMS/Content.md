@@ -1,8 +1,5 @@
 ---
-parent: DBMS
-nav_order: 1
-layout: default
-title: Theory
+icon: database
 ---
 
 # DBMS Notes
@@ -136,7 +133,7 @@ DBs.
 
 - **Wide-Column / Column-Family Stores**
     - Concept: stores data in column families instead of rows.
-        - Essentially: $$\text{Map}<\text{RowKey}, \text{Map}<\text{ColumnName}, \text{Value}>>$$
+        - Essentially: `Map<RowKey, Map<ColumnName, Value>>`
         - Each row can have different columns, unlike RDB.
         - Rows can be infinitely wide and sparse — every column value ("cell") is treated as an independent key-value
           pair, so the DB can't store a row as one contiguous block on disk.
@@ -186,7 +183,7 @@ Most modern databases no longer limit themselves to a single category.
 | **NewSQL / Distributed SQL** | Combines the horizontal scalability of NoSQL with the strict ACID compliance of traditional SQL. | CockroachDB, Google Spanner, YugabyteDB |
 
 - NewSQL avoids the traditional, expensive 2PC by issuing copies to each node and using a consensus mechanism instead (
-  see [§8.3](#83-consensus-raft--paxos)).
+  see [§8.3](#83-consensus-raft-paxos)).
 
 ### 1.10 Decision Matrix for System Design Interviews
 
@@ -204,7 +201,6 @@ Most modern databases no longer limit themselves to a single category.
 ### 1.11 CRUD
 - CRUD stands for Create, Read, Update, and Delete. These are the four basic functions of persistent storage in database management and software design.
 
-
 ---
 
 ## Module 2: ER Model & Relational Design
@@ -218,8 +214,8 @@ Most modern databases no longer limit themselves to a single category.
 - **Participation constraint**: total (double line — every entity must participate) vs. partial.
 - **Weak entity**: doesn't have a primary key of its own; depends on a strong (owner) entity via a foreign key + partial
   key (discriminator). Represented with a double rectangle.
-- ![img_3.png](media/img_3.png)
-- ![img_2.png](media/img_2.png)
+- ![Sample ER diagram of students and colleges](media/er-diagram-student.png)
+- ![Entity relationship diagram of an internet sales model](media/er-diagram-sales.png)
 
 ### 2.2 Generalization, Specialization & Aggregation
 
@@ -283,7 +279,9 @@ The Problem: Data Anomalies
 
 ### 3.2 Normal Forms
 
-Note: A prime attribute is an attribute (column) that is a member of at least one candidate key in a relation.
+<callout type="note" title="Note">
+A prime attribute is an attribute (column) that is a member of at least one candidate key in a relation.
+</callout>
 
 1. **1NF**
     - Every attribute holds atomic (indivisible) values; no repeating groups/arrays in a cell
@@ -306,13 +304,13 @@ Note: A prime attribute is an attribute (column) that is a member of at least on
 4. **BCNNF**
     - BCNF is a stricter, stronger version of 3NF, often called 3.5NF.
     - Must already be 3NF
-    - for every non-trivial functional dependency $X \rightarrow Y$ $X$ is a superkey
+    - for every non-trivial functional dependency `X → Y` `X` is a superkey
         - i.e. Part of a key cannot determine anything else
 
 - **3NF vs BCNF**:
-    - Let's look at the relation: $\text{Schema}(A, B, C)$ where the Candidate Keys are $\{A, B\}$ and $\{A, C\}$.
-    - Prime attributes: $A, B, C$ (All of them are part of a key) and B→C
-    - In 3NF: This is ALLOWED. Because $C$ is a prime attribute
+    - Let's look at the relation: `Schema(A, B, C)` where the Candidate Keys are `{A, B}` and `{A, C}`.
+    - Prime attributes: `A, B, C` (All of them are part of a key) and B→C
+    - In 3NF: This is ALLOWED. Because `C` is a prime attribute
     - In BCNF: This is BANNED. BCNF removes the prime attribute exception, must be split into two separate tables.
 
 - Note:
@@ -324,10 +322,9 @@ Note: A prime attribute is an attribute (column) that is a member of at least on
 
 **Classic example asked in interviews:**
 
-```
+```text
 Table: StudentCourse(StudentID, CourseID, StudentName, CourseName, Instructor)
 ```
-
 - `StudentName` depends only on `StudentID` (partial dependency, if the PK is `StudentID + CourseID`) → violates 2NF.
 - `Instructor` likely depends on `CourseID` → `CourseName` → transitive-like issue.
 - Fix: decompose into `Student(StudentID, StudentName)`, `Course(CourseID, CourseName, Instructor)`,
@@ -364,10 +361,9 @@ designs — see [§1.6](#16-oltp-vs-olap).
 
 Logical execution order (not written order — a very common question):
 
-```
+```text
 FROM → JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT/OFFSET
 ```
-
 Written order: `SELECT ... FROM ... WHERE ... GROUP BY ... HAVING ... ORDER BY ... LIMIT`
 
 Why this matters: you can't use a `SELECT` column alias in `WHERE` (WHERE runs before SELECT), but you *can* use it in
@@ -398,7 +394,6 @@ FROM Employee e
          JOIN Employee m ON e.manager_id = m.id
 WHERE e.salary > m.salary;
 ```
-
 ### 4.5 Aggregate Functions & GROUP BY
 
 - `COUNT()`, `SUM()`, `AVG()`, `MIN()`, `MAX()` — all ignore NULLs except `COUNT(*)`.
@@ -428,7 +423,6 @@ FROM (SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) AS rnk
       FROM Employee) t
 WHERE rnk = N;
 ```
-
 Use `DENSE_RANK` over `ROW_NUMBER` when duplicate salaries should count as one rank; use `RANK` if you want gaps after
 ties (e.g. ties at rank 2 push the next value to rank 4).
 
@@ -439,7 +433,6 @@ SELECT MAX(salary)
 FROM Employee
 WHERE salary < (SELECT MAX(salary) FROM Employee);
 ```
-
 ### 4.7 Window Functions
 
 - `ROW_NUMBER()` — unique sequential number, no ties.
@@ -457,14 +450,12 @@ FROM (SELECT *, DENSE_RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS
       FROM Employee) t
 WHERE rnk = 2;
 ```
-
 **Running total (cumulative sum):**
 
 ```sql
 SELECT date, amount, SUM (amount) OVER (ORDER BY date) AS running_total
 FROM Transactions;
 ```
-
 ### 4.8 NULL Handling
 
 - `NULL` means "unknown" — `NULL = NULL` evaluates to `NULL`, not `TRUE`. Use `IS NULL` / `IS NOT NULL`.
@@ -538,14 +529,16 @@ every `INSERT`/`UPDATE`/`DELETE` must also update the index).
 ### 5.2 B-Trees & B+ Trees
 
 - **B-Trees**:
-    - ![img_4.png](media/img_4.png)
+    - ![B-tree with many keys per node](media/b-tree-large.png)
     - self-balancing search trees;
-    - Each node can have multiple children. Guarantees $O(\log n)$ time complexity for search, insertion, and deletion.
+    - Each node can have multiple children. Guarantees `O(log n)` time complexity for search, insertion, and deletion.
     - Are flat and wide due to having more than 2 children
     - Store both keys and their associated data/pointers in both internal nodes and leaf nodes. If a match is found in
       an internal node, the database can return the row immediately without traversing down to the leaves.
+
+![B-tree with two levels of keys](media/b-tree.png)
 - **B+ Trees**: a variation of the B-Tree.
-    - ![img_4.png](media/img.png)
+    - ![Small B+ tree with linked leaves](media/b-plus-tree.png)
     - Internal nodes only store keys (for routing); data pointers live only in leaf nodes.
     - Leaf nodes are linked together in a sequential chain — great for range queries (`BETWEEN`, `<`, `>`, `ORDER BY`)
       as well as equality lookups.
@@ -564,8 +557,8 @@ every `INSERT`/`UPDATE`/`DELETE` must also update the index).
 
 - Appends data to a write-optimized structure rather than updating in place.
 - Writes go first to a fast, in-memory buffer (MemTable), sorted by key so operations on the same key can be batched.
-- When full, the MemTable is flushed to disk as an immutable Sorted String Table (SSTable); periodic background *
-  *compaction** merges these.
+- When full, the MemTable is flushed to disk as an immutable Sorted String Table (SSTable); periodic background
+  **compaction** merges these.
 - 🟢 Eliminates random disk writes, maximizing write throughput.
 - 🔴 Reads can be slower, since multiple SSTables may need to be checked to find the latest version of a key (mitigated
   with Bloom filters).
@@ -814,17 +807,17 @@ partitions *will* happen, the real trade-off in practice is Consistency vs. Avai
 
 **Quorum Consistency**
 
-- $N$: total replicas. $W$: write quorum (nodes that must ack a write). $R$: read quorum (nodes that must respond to a
+- `N`: total replicas. `W`: write quorum (nodes that must ack a write). `R`: read quorum (nodes that must respond to a
   read).
-- The client doesn't contact $R$ nodes manually — a **Coordinator Node** (whichever node the client hits) fetches from
+- The client doesn't contact `R` nodes manually — a **Coordinator Node** (whichever node the client hits) fetches from
   the others on the client's behalf.
 - Also works across partitions, checking only partitions that are replicas of the same data.
 
 1. **Strong Consistency (Linearizability)** — once a write completes, any subsequent read returns that value or later,
-   from any node. Typically uses strict quorum ($R + W > N$), guaranteeing overlap. Prioritizes Consistency over
+   from any node. Typically uses strict quorum (`R + W > N`), guaranteeing overlap. Prioritizes Consistency over
    Availability → **CP system**.
 2. **Eventual Consistency** — if no new updates occur, all replicas eventually converge. Uses sloppy
-   quorums ($R + W \le N$), so reads can be stale. Needs conflict resolution (Last Write Wins, or
+   quorums (`R + W ≤ N`), so reads can be stale. Needs conflict resolution (Last Write Wins, or
    CRDTs — [§8.4](#84-crdts)). Prioritizes Availability + Partition Tolerance → **AP system**.
 3. **Weak Consistency** — fewest guarantees; doesn't even promise eventual convergence. Used for real-time streams (e.g.
    video) where speed matters more than completeness.
@@ -988,7 +981,7 @@ A protocol to make a transaction spanning multiple nodes commit atomically (all 
   indefinitely.
 - 🔴 Adds significant latency — two round-trips per node before anyone can proceed.
 - This cost is why NewSQL/distributed-SQL systems (CockroachDB, Spanner) prefer consensus protocols (
-  Raft/Paxos, [§8.3](#83-consensus-raft--paxos)) over classic 2PC.
+  Raft/Paxos, [§8.3](#83-consensus-raft-paxos)) over classic 2PC.
 - Related pattern for long-running distributed workflows: the **Saga pattern** — break the transaction into a sequence
   of local transactions, each with a compensating action to "undo" it if a later step fails.
 
@@ -1010,27 +1003,47 @@ A protocol to make a transaction spanning multiple nodes commit atomically (all 
 - **WHERE vs. HAVING**: see [§4.3](#43-where-vs-having).
 - **2NF vs. 3NF vs. BCNF**: see [Module 3](#module-3-normalization).
 - **Optimistic vs. Pessimistic Locking**: see [§7.3](#73-optimistic-vs-pessimistic-concurrency-control).
-- **Stored Procedure vs. Function**: see [§4.11](#411-stored-procedures-functions--triggers).
+- **Stored Procedure vs. Function**: see [§4.11](#411-stored-procedures-functions-triggers).
 - **Weak Entity vs. Strong Entity**: weak entity has no independent primary key — it depends on a strong entity's key +
   a partial key (discriminator) to be uniquely identified.
 
 ### 11.2 Rapid-Fire Quick Answers
 
-- **What is a foreign key for?** Enforces referential integrity — a value in the child table must exist in the parent
-  table (or be NULL).
-- **Can a table have no primary key?** Yes, technically, but it's bad practice — risks duplicate rows and loses the
-  default clustered-index benefit.
-- **Composite index leftmost-prefix rule?** Index on `(A,B,C)` helps queries on `A`, `(A,B)`, `(A,B,C)`, but not `B` or
-  `C` alone.
-- **What is a covering index?** See [§5.1](#51-index-types-overview).
-- **OLTP vs. OLAP?** See [§1.6](#16-oltp-vs-olap).
-- **What's a Star Schema?** See [§1.6](#16-oltp-vs-olap).
-- **What is referential integrity?** Foreign key values must match an existing primary key value in the referenced
-  table (or be NULL).
+<faq>
+
+<question q="What is a foreign key for?">
+Enforces referential integrity — a value in the child table must exist in the parent
+table (or be NULL).
+</question>
+<question q="Can a table have no primary key?">
+Yes, technically, but it's bad practice — risks duplicate rows and loses the
+default clustered-index benefit.
+</question>
+<question q="Composite index leftmost-prefix rule?">
+Index on `(A,B,C)` helps queries on `A`, `(A,B)`, `(A,B,C)`, but not `B` or
+`C` alone.
+</question>
+<question q="What is a covering index?">
+See [§5.1](#51-index-types-overview).
+</question>
+<question q="OLTP vs. OLAP?">
+See [§1.6](#16-oltp-vs-olap).
+</question>
+<question q="What's a Star Schema?">
+See [§1.6](#16-oltp-vs-olap).
+</question>
+<question q="What is referential integrity?">
+Foreign key values must match an existing primary key value in the referenced
+table (or be NULL).
+</question>
+
+</faq>
 
 ### 11.3 Practice SQL Problems
 
-**1. Find duplicate rows in a table.**
+<faq>
+
+#### 1. Find duplicate rows in a table.
 
 ```sql
 SELECT name, email, COUNT(*)
@@ -1038,8 +1051,7 @@ FROM Users
 GROUP BY name, email
 HAVING COUNT(*) > 1;
 ```
-
-**2. Delete duplicate rows, keeping one.**
+#### 2. Delete duplicate rows, keeping one.
 
 ```sql
 DELETE
@@ -1048,31 +1060,31 @@ WHERE id NOT IN (SELECT MIN(id)
                  FROM Users
                  GROUP BY email);
 ```
-
-**3. Find employees who don't have a manager.**
+#### 3. Find employees who don't have a manager.
 
 ```sql
 SELECT *
 FROM Employee
 WHERE manager_id IS NULL;
 ```
-
-**4. Department-wise highest salary.**
+#### 4. Department-wise highest salary.
 
 ```sql
 SELECT dept_id, MAX(salary)
 FROM Employee
 GROUP BY dept_id;
 ```
+#### 5. Consecutive days a user was active
 
-**5. Consecutive days a user was active** (gaps-and-islands problem — a favorite in FAANG interviews). Core idea:
-subtracting a row number from the date gives the same "group key" for consecutive dates.
+(gaps-and-islands problem — a favorite in FAANG interviews). Core idea:
+subtracting a row number from the date gives the same "group key" for consecutive dates
 
 ```sql
 SELECT user_id, date - ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY date) AS grp
 FROM Activity;
 -- rows with the same (user_id, grp) form a consecutive streak
 ```
+</faq>
 
 *(See [§4.6](#46-subqueries-vs-joins) and [§4.7](#47-window-functions) for the Nth-highest-salary and running-total
 problems.)*

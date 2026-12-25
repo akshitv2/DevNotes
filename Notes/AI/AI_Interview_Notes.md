@@ -1,3 +1,7 @@
+---
+icon: bot
+---
+
 # AI Topics for Dev/Tech Leads
 
 ## 1. LLM Fundamentals
@@ -17,9 +21,11 @@
 - **Temperature / top-p / top-k** — sampling parameters controlling randomness. Low temperature = deterministic/factual
   tasks; higher = creative tasks. A tech lead should know *when* to tune these, not just what they are.
 
-**Likely interview angle:** "Why does an LLM hallucinate?" — because it's a next-token predictor optimized for
+<callout type="question" title="Likely interview angle">
+"Why does an LLM hallucinate?" — because it's a next-token predictor optimized for
 plausibility, not a database with retrieval guarantees. It has no built-in mechanism to say "I don't know" unless
 trained/prompted to.
+</callout>
 
 ---
 
@@ -46,8 +52,10 @@ This is the most "developer" of the classic topics — expect hands-on questions
 - **Prompt versioning/testing** — treat prompts like code: version them, diff them, regression-test them against a
   golden set before shipping changes. This is a strong signal of maturity to bring up unprompted.
 
-**Likely interview angle:** "How would you make an LLM feature reliable in production?" — expect you to mention
+<callout type="question" title="Likely interview angle">
+"How would you make an LLM feature reliable in production?" — expect you to mention
 structured outputs, eval sets, prompt versioning, and fallback/retry logic, not just "write a good prompt."
+</callout>
 
 ---
 
@@ -67,8 +75,10 @@ structured outputs, eval sets, prompt versioning, and fallback/retry logic, not 
 - **Failure modes**: stale embeddings after data changes, retrieval returning irrelevant-but-similar chunks, context
   window overflow from too many retrieved chunks, no clear "not found" path when nothing relevant exists.
 
-**Likely interview angle:** "When would you use RAG vs fine-tuning vs just a bigger context window?" — see comparison in
+<callout type="question" title="Likely interview angle">
+"When would you use RAG vs fine-tuning vs just a bigger context window?" — see comparison in
 section 4.
+</callout>
 
 ---
 
@@ -119,9 +129,11 @@ Expect real depth here — this is where "tech lead" questions differentiate fro
   take a reasonable path?), not just final answers. Common approaches: task success rate on a held-out task suite,
   step-count/cost efficiency, and human or LLM-as-judge review of the reasoning trace.
 
-**Likely interview angle:** "Design an agent that can [do X]." Expect to talk through: what tools it needs, what the
+<callout type="question" title="Likely interview angle">
+"Design an agent that can [do X]." Expect to talk through: what tools it needs, what the
 loop/stop condition looks like, where a human needs to be in the loop, and how you'd evaluate/monitor it in production —
 not just "give it a prompt and some tools."
+</callout>
 
 ---
 
@@ -152,8 +164,10 @@ not just "give it a prompt and some tools."
   self-consistency checks (sample multiple times, check agreement), and downstream verification steps for high-stakes
   outputs.
 
-**Likely interview angle:** "How do you know if a prompt change made things better or worse?" — this is really asking
+<callout type="question" title="Likely interview angle">
+"How do you know if a prompt change made things better or worse?" — this is really asking
 whether you have an eval-driven mindset, the LLM equivalent of "how do you know your code change didn't break anything."
+</callout>
 
 ---
 

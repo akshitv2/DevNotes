@@ -1,9 +1,8 @@
 ---
-parent: DBMS
-nav_order: 2
-layout: default
-title: RealWorld Impl
+icon: landmark
 ---
+
+# Real-World Implementations
 
 1. Banks
    - Use Relational DBs which can be horizontally partitioned based on account number (or its surrogate key)

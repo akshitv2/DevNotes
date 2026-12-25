@@ -1,3 +1,7 @@
+---
+icon: cable
+---
+
 # Netty
 
 Asynchronous event driven networking framework for Java, Built on Java NIO
@@ -29,5 +33,3 @@ Asynchronous event driven networking framework for Java, Built on Java NIO
       garbage bytes.
         - Leads to double flip where you need to track which method flipped at end and which didn't.
     - ByteBuf from Netty has separate read and write pointers (thus no flip)
-
----

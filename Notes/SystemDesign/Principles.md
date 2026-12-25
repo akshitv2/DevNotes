@@ -1,3 +1,7 @@
+---
+icon: compass
+---
+
 # Principles
 
 ## 1. SOLID Principles
@@ -15,12 +19,12 @@
       same.
 4. **I**nterface Segregation: Clients should not be forced to depend on interfaces they do not use.
     - i.e. create lean interfaces which only suit their purpose
-    - .e.g a printer interface with (fax(), scan(), print()) doesn't apply to budget printers\
+    - .e.g a printer interface with (fax(), scan(), print()) doesn't apply to budget printers
 5. **D**ependency Inversion Principle: High levels modules should not be dependent on lower level ones instead use
    abstractions
     - i.e. bean wiring in spring (Dependency injection is an impl of this design)
 
-### 2. CUPID Principles
+## 2. CUPID Principles
 
 Created as a counter to overly technical principles of SOLID which are rarely well applicable to enterprise code
 

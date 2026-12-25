@@ -1,9 +1,16 @@
-site_name: DEV NOTES
+site_name: Dev Notes
+icon: notebook-pen
+theme: default
+accent: indigo
+change-theme: true
+search: true
+beautiful-mermaid: true
 
 nav:
-  Database Management Systems:
+  Home: Home.md
+  Databases:
     DBMS Notes: Notes/DBMS/Content.md
-    Implementations: Notes/DBMS/Impls.md
+    Real-World Implementations: Notes/DBMS/Impls.md
   Computer Networks:
     Networking Theory: Notes/Networks/Networking-notes.md
   System Design:
@@ -18,22 +25,22 @@ nav:
     Security Notes: Notes/Security/SecurityNotes.md
   Data Structures & Algorithms:
     Theory & Topics:
-      DSA Theory Notes: Notes/DSA/1_Theory.md
-      Interview Topics: Notes/DSA/2_InterviewTopics.md
-      Dynamic Programming: Notes/DSA/3_DynamicProgramming.md
+      DSA Theory Notes: Notes/DSA/Theory.md
+      Interview Topics: Notes/DSA/InterviewTopics.md
+      Dynamic Programming: Notes/DSA/DynamicProgramming.md
     Problem Sets:
       GeeksForGeeks Problems: Notes/DSA/Problems/GFGProblems.md
       Important Problems: Notes/DSA/Problems/ImportantProblems.md
       LeetCode Problems: Notes/DSA/Problems/LeetCodeProblems.md
     Competitive Programming:
-      Number Theory: Notes/Organize/CompetitiveCoding/NumberTheory.md
-      General CP: Notes/Organize/CompetitiveCoding/CompetitiveCoding.md
-      Collections: Notes/Organize/CompetitiveCoding/Collections.md
-    Miscellaneous DSA Topics: Notes/Organize/Topics/Topics.md
+      Tips & Tricks: Notes/DSA/CompetitiveProgramming/Tips.md
+      Number Theory: Notes/DSA/CompetitiveProgramming/NumberTheory.md
+      Collections: Notes/DSA/CompetitiveProgramming/Collections.md
+      DP Patterns: Notes/DSA/CompetitiveProgramming/DPPatterns.md
   Java:
-    Java Overview: Notes/Java/1_Java_Overview.md
-    Threading & Parallelization: Notes/Java/3_Parallelization.md
-    Java Topics: Notes/Java/JavaTopics.md
+    Java Overview: Notes/Java/Overview.md
+    Threading & Parallelization: Notes/Java/Concurrency.md
+    Future Topics: Notes/Java/JavaTopics.md
     Interview Questions: Notes/Java/InterviewQuestions.md
   Spring Ecosystem:
     Spring Basics: Notes/Spring/Spring.md
@@ -42,31 +49,39 @@ nav:
     Interview Questions: Notes/Spring/InterviewQuestions.md
   Tools & Utilities:
     Important Java Libraries: Notes/Tools/JavaImportantLibs.md
-    Software List: Notes/Tools/Softwares.md
+    Build Tools: Notes/Tools/BuildTools.md
+    Redis: Notes/Tools/Redis.md
     Kafka: Notes/Tools/Kafka.md
     Netty: Notes/Tools/Netty.md
+    Image Resizer: Notes/Tools/ImageResizer.md
   AI:
     Prompt Engineering: Notes/AI/PromptEngineering.md
-    Claude Code: Notes/AI/ClaudeCode.md
-    AI General: Notes/AI/AI_Interview_Notes.md
-  Miscellaneous:
-    From Banking to Big Tech: Notes/Misc/BigTechTopics.md
+    AI for Tech Leads: Notes/AI/AI_Interview_Notes.md
+    Claude Code:
+      Fundamentals: Notes/AI/ClaudeCode/Fundamentals.md
+      Permissions, Hooks & MCP: Notes/AI/ClaudeCode/PermissionsAndExtensions.md
+      Skills & Settings: Notes/AI/ClaudeCode/SkillsAndSettings.md
+      Automation & Troubleshooting: Notes/AI/ClaudeCode/AutomationAndTroubleshooting.md
+      Condensed Notes: Notes/AI/ClaudeCode/CondensedNotes.md
   Book Notes & Guides:
     Designing Data-Intensive Applications: Notes/Books/DesigningDataIntensiveApplications.md
     System Design Interview Guide: Notes/Books/SystemDesignInterviewGuide.md
-    Transactions: Notes/Books/Notes.md
-  Behavioral:
+    Replication & Transactions: Notes/Books/ReplicationAndTransactions.md
+  Behavioral & Career:
+    Generic Questions: Notes/Behavioral/Generic.md
     Component Ownership: Notes/Behavioral/ComponentOwnership.md
-    Generic: Notes/Behavioral/Generic.md
     Tech Leadership: Notes/Behavioral/TechLeadership.md
+    From Banking to Big Tech: Notes/Misc/BigTechTopics.md
     Company Values:
-      Citi Bank: Notes/Behavioral/Company Specific/Citi Bank.md
-      Barclays: Notes/Behavioral/Company Specific/Barclays.md
-      Morgan Stanley: Notes/Behavioral/Company Specific/MorganStanley.md
-  Revision & Tasks:
-    Revision:
-      Java Revision: Notes/Revise/Java.md
-      System Design: Notes/Revise/SystemDesign.md
-    Tasks:
-      Todo List: Notes/Todo.md
-  Delete: Flashcards/AI/AI.md
+      Citi Bank: Notes/Behavioral/Companies/CitiBank.md
+      Barclays: Notes/Behavioral/Companies/Barclays.md
+      Morgan Stanley: Notes/Behavioral/Companies/MorganStanley.md
+  Revision & Planning:
+    Java Revision: Notes/Revise/Java.md
+    System Design Revision: Notes/Revise/SystemDesign.md
+    Study Index: Notes/Planning/StudyIndex.md
+    Topics to Study: Notes/Planning/TopicsToStudy.md
+    Todo List: Notes/Planning/Todo.md
+  Flashcards:
+    Practice: Flashcards/Practice.md
+    AI Deck: Flashcards/AI/AI.md

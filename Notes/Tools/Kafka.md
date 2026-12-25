@@ -1,3 +1,7 @@
+---
+icon: radio
+---
+
 # Kafka
 
 ## 1. Kafka
@@ -30,21 +34,31 @@ Consists of:
 Data is deleted during background cleanup tasks based on configurable retention policies (not immediately upon
 consumption)
 
-## Data Workflow:
+## Data Workflow
 
-1. Producer sends a message to a topic.
-2. Kafka assigns it to a partition (via key hash, or round-robin if no key).
-3. Message is appended to the partition log with an offset.
-4. Consumers in a consumer group read messages, each partition consumed by only one consumer in that group at a time.
-5. Kafka retains messages for a configured time (or size), regardless of whether they've been read.
+<steps>
+<step title="Send">Producer sends a message to a topic.</step>
+<step title="Partition">Kafka assigns it to a partition (via key hash, or round-robin if no key).</step>
+<step title="Append">Message is appended to the partition log with an offset.</step>
+<step title="Consume">Consumers in a consumer group read messages, each partition consumed by only one consumer in that group at a time.</step>
+<step title="Retain">Kafka retains messages for a configured time (or size), regardless of whether they've been read.</step>
+</steps>
 
 ## Delivery Guarantees
 
 Kafka supports three semantics:
 
-- At most once – message might be lost, never duplicated (low overhead).
-- At least once – message never lost, but might be duplicated (default, most common).
-- Exactly once – no loss, no duplication (uses idempotent producers + transactions; more overhead).
+<cards columns="3">
+<card title="At most once">
+message might be lost, never duplicated (low overhead).
+</card>
+<card title="At least once">
+message never lost, but might be duplicated (default, most common).
+</card>
+<card title="Exactly once">
+no loss, no duplication (uses idempotent producers + transactions; more overhead).
+</card>
+</cards>
 
 ### Supported Functions:
 
@@ -56,6 +70,12 @@ Kafka supports three semantics:
 ### Zookeeper
 
 Helps manage kafka clusters, leader election, config management etc.
-Note: Standalone coordination engine—it was not built strictly for Apache Kafka, though Kafka was historically its most
+
+<callout type="note" title="Note">
+Standalone coordination engine—it was not built strictly for Apache Kafka, though Kafka was historically its most
 famous power user.
-Note: Manages cluster metadata (older versions use ZooKeeper; newer Kafka uses built-in **KRaft** mode)
+</callout>
+
+<callout type="note" title="Note">
+Manages cluster metadata (older versions use ZooKeeper; newer Kafka uses built-in **KRaft** mode)
+</callout>

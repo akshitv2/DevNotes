@@ -1,5 +1,5 @@
 ---
-parent: Security
+icon: shield-check
 ---
 
 # Security Notes
@@ -15,9 +15,11 @@ parent: Security
       it
 - **Accounting/Auditing**: Recording *what happened* (logs, audit trails, non-repudiation).
 
-Interview tip: Interviewers love asking "explain the difference" as a warm-up — answer crisply, then pivot into a real
+<callout type="tip" title="Interview tip">
+Interviewers love asking "explain the difference" as a warm-up — answer crisply, then pivot into a real
 example (e.g., "logging in with a password is AuthN; being blocked from an admin panel because you're not an admin is
 AuthZ").
+</callout>
 
 ---
 
@@ -675,8 +677,8 @@ way.
   cybercrime, and notably a *social/process* failure rather than a technical exploit.
 - **Pretexting**: fabricating a scenario/identity (e.g., posing as IT support) to extract information over phone/chat.
 - **Vishing/Smishing**: phishing via voice calls / SMS respectively.
-- **Technical mitigations**: email authentication standards — **SPF** (which servers can send mail for a domain), **DKIM
-  ** (cryptographically signs outgoing mail), **DMARC** (policy tying SPF/DKIM together and telling receiving servers
+- **Technical mitigations**: email authentication standards — **SPF** (which servers can send mail for a domain), **DKIM**
+   (cryptographically signs outgoing mail), **DMARC** (policy tying SPF/DKIM together and telling receiving servers
   what to do on failure — reject/quarantine/report) — all three together are the standard anti-spoofing stack for a
   domain.
 - **Human mitigations**: security awareness training, simulated phishing campaigns, clear out-of-band verification

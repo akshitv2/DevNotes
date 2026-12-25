@@ -1,10 +1,16 @@
+---
+icon: users
+---
+
 # Tech Lead Behavioral Interview Guide
 
-**Assumptions made:** The candidate is an experienced individual contributor (5–8 years) who has never formally held a "
+<callout type="info" title="Assumptions made">
+The candidate is an experienced individual contributor (5–8 years) who has never formally held a "
 Tech Lead" title, is interviewing for a role leading a small team (4–8 engineers), and will be expected to still write
 some code while owning technical direction, mentoring, and stakeholder communication. Answers below use the STAR
 format (Situation, Task, Action, Result) and are written as *model answer frameworks* — the ideas a strong candidate
 should convey, not a script to memorize.
+</callout>
 
 ---
 
@@ -52,7 +58,9 @@ mind for every answer:
 
 ## 1. Transitioning from IC to Lead
 
-**Q: Tell me about a time you had to step back from writing code to enable your team to succeed instead.**
+<faq>
+
+### Tell me about a time you had to step back from writing code to enable your team to succeed instead.
 
 *What the interviewer is really asking:* Can you let go of being "the best coder in the room" and measure success by
 team output, not personal output?
@@ -71,11 +79,14 @@ team output, not personal output?
 - Close with a reflection: "I had to actively remind myself that my job changed from 'produce the best code' to 'produce
   the best outcomes through others.'"
 
----
+</faq>
 
+---
 ## 2. Conflict Resolution
 
-**Q: Describe a disagreement you had with a peer or teammate about a technical approach. How did you resolve it?**
+<faq>
+
+### Describe a disagreement you had with a peer or teammate about a technical approach. How did you resolve it?
 
 **Ideal answer framework:**
 
@@ -90,7 +101,7 @@ team output, not personal output?
 - Key line to include: "I've learned the goal isn't to win the argument, it's to get to the best answer and make sure
   the person feels heard even if the decision doesn't go their way."
 
-**Q: Tell me about a time you disagreed with your manager's or leadership's decision.**
+### Tell me about a time you disagreed with your manager's or leadership's decision.
 
 **Ideal answer framework:**
 
@@ -101,11 +112,14 @@ team output, not personal output?
 - Result: Frame this as "disagree and commit" — a phrase interviewers listen for. If things went wrong afterward,
   describe how you supported the team through it without blaming leadership.
 
----
+</faq>
 
+---
 ## 3. Delegation & Trust
 
-**Q: Tell me about a time you delegated something important and it didn't go as planned. What did you do?**
+<faq>
+
+### Tell me about a time you delegated something important and it didn't go as planned. What did you do?
 
 **Ideal answer framework:**
 
@@ -117,11 +131,14 @@ team output, not personal output?
 - Result: Person recovered and delivered, or you adjusted scope but the person retained ownership. Mention what you
   personally changed in how you delegate going forward (e.g., "now I always define what 'done' looks like up front").
 
----
+</faq>
 
+---
 ## 4. Mentoring & Developing Others
 
-**Q: Describe how you've helped a junior or struggling engineer improve.**
+<faq>
+
+### Describe how you've helped a junior or struggling engineer improve.
 
 **Ideal answer framework:**
 
@@ -135,11 +152,14 @@ team output, not personal output?
 - Bonus point: mention giving credit publicly for their growth, since that signals you're focused on their success, not
   your own credit.
 
----
+</faq>
 
+---
 ## 5. Giving and Receiving Difficult Feedback
 
-**Q: Tell me about a time you had to give critical feedback to someone on your team.**
+<faq>
+
+### Tell me about a time you had to give critical feedback to someone on your team.
 
 **Ideal answer framework:**
 
@@ -151,7 +171,7 @@ team output, not personal output?
 - Result: Behavior changed, or if it didn't, describe the next step (more structured plan, escalation) without being
   harsh in the retelling.
 
-**Q: Tell me about a time you received difficult feedback yourself.**
+### Tell me about a time you received difficult feedback yourself.
 
 **Ideal answer framework:**
 
@@ -159,11 +179,14 @@ team output, not personal output?
   changed. This question is really testing self-awareness and coachability — critical for a first-time lead who will
   need to take feedback from their own manager on how they lead.
 
----
+</faq>
 
+---
 ## 6. Handling Failure & Mistakes
 
-**Q: Tell me about a time a project you led failed or fell significantly short.**
+<faq>
+
+### Tell me about a time a project you led failed or fell significantly short.
 
 **Ideal answer framework:**
 
@@ -174,7 +197,7 @@ team output, not personal output?
   failure and more about the concrete change in behavior it produced (e.g., "I now do a pre-mortem on any project over 2
   weeks").
 
-**Q: Tell me about a production incident you handled.**
+### Tell me about a production incident you handled.
 
 **Ideal answer framework:**
 
@@ -183,11 +206,14 @@ team output, not personal output?
 - Result: Concrete fix plus a systemic change (monitoring, guardrail, process) that prevents recurrence — shows you
   think in systems, not just fixes.
 
----
+</faq>
 
+---
 ## 7. Prioritization & Ambiguity
 
-**Q: Describe a time you had to prioritize among competing demands with limited information.**
+<faq>
+
+### Describe a time you had to prioritize among competing demands with limited information.
 
 **Ideal answer framework:**
 
@@ -197,7 +223,7 @@ team output, not personal output?
   deprioritized parties directly, rather than letting things quietly slip.
 - Result: Show the outcome and that stakeholders felt informed even when they didn't get what they wanted.
 
-**Q: Tell me about a decision you had to make with incomplete information.**
+### Tell me about a decision you had to make with incomplete information.
 
 **Ideal answer framework:**
 
@@ -205,11 +231,14 @@ team output, not personal output?
   two-way doors"), and stating assumptions explicitly so others could correct them.
 - Result: Emphasize speed-with-accountability over paralysis.
 
----
+</faq>
 
+---
 ## 8. Communication with Non-Technical Stakeholders
 
-**Q: Tell me about a time you had to explain a technical problem or trade-off to a non-technical stakeholder.**
+<faq>
+
+### Tell me about a time you had to explain a technical problem or trade-off to a non-technical stakeholder.
 
 **Ideal answer framework:**
 
@@ -218,11 +247,14 @@ team output, not personal output?
 - Result: Stakeholder made an informed decision and trusted you more afterward — trust and clarity are the real "result"
   here, not just that they agreed with you.
 
----
+</faq>
 
+---
 ## 9. Handling Underperformance
 
-**Q: Tell me about a time you had to manage someone whose performance wasn't meeting expectations.**
+<faq>
+
+### Tell me about a time you had to manage someone whose performance wasn't meeting expectations.
 
 **Ideal answer framework:**
 
@@ -231,11 +263,14 @@ team output, not personal output?
 - Result: Even if the outcome was the person leaving the team/company, frame it as fair, transparent, and not a surprise
   to the person when it happened. This shows maturity, not just "niceness."
 
----
+</faq>
 
+---
 ## 10. Working Across Teams / Influence Without Authority
 
-**Q: Tell me about a time you had to get buy-in from people who didn't report to you.**
+<faq>
+
+### Tell me about a time you had to get buy-in from people who didn't report to you.
 
 **Ideal answer framework:**
 
@@ -245,12 +280,14 @@ team output, not personal output?
 - Result: Cross-team initiative succeeded, and relationships were strengthened for future asks — mention this is a
   repeatable pattern for you.
 
----
+</faq>
 
+---
 ## 11. Balancing Technical Debt vs. Delivery Pressure
 
-**Q: Tell me about a time you had to push back on scope or timeline for quality reasons — or a time you chose to accept
-technical debt deliberately.**
+<faq>
+
+### Tell me about a time you had to push back on scope or timeline for quality reasons — or a time you chose to accept technical debt deliberately.
 
 **Ideal answer framework:**
 
@@ -261,11 +298,14 @@ technical debt deliberately.**
 - Result: Debt was paid down as promised (credibility matters here), or if plans changed, explain how you kept it
   visible rather than letting it go dark.
 
----
+</faq>
 
+---
 ## 12. Vision / Why Leadership Now
 
-**Q: Why do you want to move into a tech lead role, and what kind of leader do you want to be?**
+<faq>
+
+### Why do you want to move into a tech lead role, and what kind of leader do you want to be?
 
 **Ideal answer framework:**
 
@@ -276,11 +316,14 @@ technical debt deliberately.**
   others).
 - Acknowledge what you'll need to learn — self-awareness about the IC-to-lead gap is itself a strong signal.
 
----
+</faq>
 
+---
 ## 13. Career Trajectory / "Where Do You See Yourself in 5 Years"
 
-**Q: Where do you see yourself in 5 years?**
+<faq>
+
+### Where do you see yourself in 5 years?
 
 *What the interviewer is really asking:* Is this role a genuine step on your path or a placeholder? Will you stay long
 enough to be worth investing in? Do you actually want to lead, or are you drifting toward it because it's the "next
@@ -303,7 +346,7 @@ step"?
 - Avoid naming a specific title at a specific company unless asked directly; keep the focus on scope of impact and
   skills.
 
-**Q: What does success look like for you a year from now in this role?**
+### What does success look like for you a year from now in this role?
 
 **Ideal answer framework:**
 
@@ -313,7 +356,7 @@ step"?
 - Mention a learning goal for yourself too (e.g., getting better at delegation or at influencing without authority) —
   shows self-awareness rather than implying you already have it all figured out.
 
-**Q: How do you see the balance between hands-on coding and leadership changing for you over time?**
+### How do you see the balance between hands-on coding and leadership changing for you over time?
 
 **Ideal answer framework:**
 
@@ -324,12 +367,13 @@ step"?
 - Signal you won't cling to code out of comfort at the expense of the team's needs — this ties back to the IC-to-lead
   transition theme earlier in this guide.
 
----
+</faq>
 
+---
 ## Quick Prep Checklist
 
-- Have 5–6 distinct stories ready; map each to multiple questions above (most stories can answer 2–3 questions with a
+- [ ] Have 5–6 distinct stories ready; map each to multiple questions above (most stories can answer 2–3 questions with a
   different emphasis).
-- Every story should include a concrete, personal action — not "the team decided."
-- Every result should include what you learned or changed, not just the outcome.
-- Favor recent, real, moderately imperfect stories over old, too-polished ones — interviewers can tell.
+- [ ] Every story should include a concrete, personal action — not "the team decided."
+- [ ] Every result should include what you learned or changed, not just the outcome.
+- [ ] Favor recent, real, moderately imperfect stories over old, too-polished ones — interviewers can tell.

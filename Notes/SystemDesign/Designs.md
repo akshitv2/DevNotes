@@ -1,28 +1,41 @@
 ---
-parent: System Design
-layout: default
-title: Designs & Arch
+icon: drafting-compass
 ---
+
+# System Designs & Architecture
 
 ## 1. Vertical vs Horizontal scaling:
 
-- ### Vertical or Scale Up:
-    - Upgrade to more powerful machines with more compute/RAM
-    - 🔴Has diminishing returns in terms of how far you can scale up
-    - 🔴Comes with hard limit either in terms of compute or IO buses or ports
-    - 🟢Comes with the benefit of not rewriting and not needing to parallel your code
-    - 🔴Does not have failover or redundancy if main server goes down
-- ### Horizontal Scaling or Scale Out:
-    - Add more machines to execute in parallel
-    - 🔴Requires your code to be executed parallel
-    - 🔴Requires load balancing too
-    - 🟢Improved Availability and Reliability since if one server goes down other can serve
-    - 🟢Virtually Unlimited Growth
-    - 🟢More cost-efficient to buy cheaper smaller servers than one giant one and add incrementally
+<left-right divider>
+<left>
+
+### Vertical or Scale Up
+
+- Upgrade to more powerful machines with more compute/RAM
+- 🔴Has diminishing returns in terms of how far you can scale up
+- 🔴Comes with hard limit either in terms of compute or IO buses or ports
+- 🟢Comes with the benefit of not rewriting and not needing to parallel your code
+- 🔴Does not have failover or redundancy if main server goes down
+
+</left>
+<right>
+
+### Horizontal Scaling or Scale Out
+
+- Add more machines to execute in parallel
+- 🔴Requires your code to be executed parallel
+- 🔴Requires load balancing too
+- 🟢Improved Availability and Reliability since if one server goes down other can serve
+- 🟢Virtually Unlimited Growth
+- 🟢More cost-efficient to buy cheaper smaller servers than one giant one and add incrementally
+
+</right>
+</left-right>
 
 ## 2. Database Replication:
 
-- ![img_1.png](../Books/img_1.png)
+![Primary database replicating to three read replicas](../Books/media/primary-replica-replication.png)
+
 - Usually done with a master slave relationship (often called Primary Replica or Leader Follower)
 - Write operations are only supported by Master node
 - Slave get copies of master DB and only supports read (when enabled)
@@ -36,7 +49,7 @@ TBC
 
 Availability Patterns are architectural strategies designed to maximize system uptime and guarantee that services remain
 accessible, even during infrastructure, network, or hardware degradation.  
-Focus heavily on reducing the Mean Time to Repair ($MTTR$) and eliminating Single Points of Failure ($SPOF$)
+Focus heavily on reducing the Mean Time to Repair (`MTTR`) and eliminating Single Points of Failure (`SPOF`)
 
 ### Failover Strategies
 
@@ -72,7 +85,7 @@ healthy component to mitigate operational disruption.
 - hashing technique used to distribute data across a cluster of servers minimizing rehashing when number of server
   changes
 - maps both the servers and the keys to a conceptual circular ring
-- Hash Ring: hash function maps its output to a fixed range (e.g., $0$ to $2^{32}-1$), which is visualized as a closed
+- Hash Ring: hash function maps its output to a fixed range (e.g., `0` to `2³²-1`), which is visualized as a closed
   circle.
 - Server Placement: Servers are hashed based on their IP address or name and placed around ring
 - Key Assignment: To find which server stores a key, the key is hashed to find its position on the ring
@@ -89,7 +102,7 @@ healthy component to mitigate operational disruption.
 ### 3. Rate Limiting Algorithms
 
 - **Token Bucket Algo**:
-    - A bucket has a maximum capacity of $B$ tokens.
+    - A bucket has a maximum capacity of `B` tokens.
     - R tokens added to bucket every second
     - When packet of size n arrives processed by removing n tokens, else queued or dropped
     - Allows bursts of Traffic
