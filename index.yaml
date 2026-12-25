@@ -6,6 +6,7 @@ change-theme: true
 search: true
 beautiful-mermaid: true
 
+
 nav:
   Home: Home.md
   Databases:
