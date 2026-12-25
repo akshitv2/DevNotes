@@ -16,7 +16,18 @@ icon: book-marked
 - Client queries DNS, gets IP of website
 - Uses IP to connect to website using HTTP
 - Server returns HTML page or JSON response
-- ![Single server request flow with DNS](media/web-request-flow.png)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as User<br/>web browser or mobile app
+    participant D as DNS
+    participant W as Web server
+    U->>D: api.mysite.com
+    D-->>U: 15.125.23.214
+    U->>W: 15.125.23.214
+    W-->>U: HTML page
+```
 
 ### Single Server With DB
 
@@ -84,7 +95,22 @@ icon: book-marked
 
 ### Database Replication
 
-- ![Primary database replicating to three read replicas](media/primary-replica-replication.png)
+```mermaid
+graph LR
+    web["Web servers"]
+    master[("Master DB")]
+    s1[("Slave DB1")]
+    s2[("Slave DB2")]
+    s3[("Slave DB3")]
+    web -->|writes| master
+    master <-->|DB replication| s1
+    master <-->|DB replication| s2
+    master <-->|DB replication| s3
+    web -->|reads| s1
+    web -->|reads| s2
+    web -->|reads| s3
+```
+
 - Usually done with a master slave relationship
 - Write operations are only supported by Master node
 - Slave get copies of master DB and only supports read (when enabled)
@@ -122,8 +148,31 @@ icon: book-marked
 
 ### CDN (Content Delivery Networks)
 
-- ![CDN latency compared with the origin server](media/cdn-latency.png)
-- ![How a CDN fetches and caches an image](media/cdn-cache-flow.png)
+```mermaid
+graph LR
+    c1["Clients"]
+    cdn["CDN<br/>cached IMG"]
+    origin["Origin<br/>IMG"]
+    c1 -->|40ms| cdn
+    c1 -->|120ms| origin
+    cdn -.-|IMG| origin
+```
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant A as User A
+    participant B as User B
+    participant C as CDN
+    participant S as Server
+    A->>C: get image.png
+    C-->>S: if not in CDN, get image.png from server
+    S-->>C: store image.png in CDN
+    C->>A: return image.png
+    B->>C: get image.png
+    C->>B: return image.png
+```
+
 - Geographically dispersed servers used to deliver static content
 - Cache static content like images videos css js
 - Dynamic Caching
@@ -177,7 +226,15 @@ icon: book-marked
 
 ### Message Queue
 
-- ![Producer, message queue and consumer](media/message-queue.png)
+```mermaid
+graph LR
+    p["Producer<br/>Web servers"]
+    q[["Queue for photo processing"]]
+    c["Consumer<br/>Photo processing workers"]
+    p -->|publish| q
+    q -->|consume| c
+```
+
 - Form of asynchronous service to service communication
 - Decouple the Producer and Consumer
 - Point to Point Communication: Allow for communication between one to another async
@@ -255,7 +312,23 @@ icon: book-marked
     - Interviews can ask to estimate metrics of system design
     - Important to have an idea of the back of the envelope estimation
     - Latency numbers for reference (note could be outdated)
-        - ![Table of common latency numbers](media/latency-numbers.png)
+
+        | Operation name | Time |
+        |---|---|
+        | L1 cache reference | 0.5 ns |
+        | Branch mispredict | 5 ns |
+        | L2 cache reference | 7 ns |
+        | Mutex lock/unlock | 100 ns |
+        | Main memory reference | 100 ns |
+        | Compress 1K bytes with Zippy | 10,000 ns = 10 µs |
+        | Send 2K bytes over 1 Gbps network | 20,000 ns = 20 µs |
+        | Read 1 MB sequentially from memory | 250,000 ns = 250 µs |
+        | Round trip within the same datacenter | 500,000 ns = 500 µs |
+        | Disk seek | 10,000,000 ns = 10 ms |
+        | Read 1 MB sequentially from the network | 10,000,000 ns = 10 ms |
+        | Read 1 MB sequentially from disk | 30,000,000 ns = 30 ms |
+        | Send packet CA (California) → Netherlands → CA | 150,000,000 ns = 150 ms |
+
     - Metrics:
         - Latency
         - Availability:

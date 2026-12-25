@@ -12,7 +12,7 @@ Welcome to my study notebook! This serves as an index to all topics and notes.
 |---|---|
 | `Home.md` | The site's landing page |
 | `index.yaml` | Site settings and the page panel |
-| `Notes/<Area>/` | One folder per subject, with its pictures in `media/` |
+| `Notes/<Area>/` | One folder per subject |
 | `Flashcards/` | Flashcard decks, the practice page and the card prompt |
 | `index.html` | The Markdown viewer (see [AI-GUIDE.md](AI-GUIDE.md) for the syntax) |
 | `flashcards.html`, `html/` | Standalone tools |

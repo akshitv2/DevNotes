@@ -50,7 +50,21 @@ Async -> if leader fails it loses data, can continue processing even when follow
 
 ## Reading after write consistency or Reading Own Writes
 
-![Read after write anomaly on a stale replica](media/read-after-write-anomaly.png)
+```mermaid
+sequenceDiagram
+    participant U as User 1234
+    participant L as Leader
+    participant F1 as Follower 1
+    participant F2 as Follower 2
+    U->>L: insert into comments<br/>(author, reply_to, message)<br/>values(1234, 55555, 'Sounds good!')
+    L-->>U: insert ok
+    L->>F1: insert into comments...
+    U->>F2: select * from comments<br/>where reply_to = 55555
+    F2-->>U: no results!
+    L->>F2: insert into comments... (arrives late)
+```
+
+*A user makes a write, followed by a read from a stale replica. To prevent this anomaly, we need read-after-write consistency.*
 
 - Solved by:
     - Read from the same node you write on i.e. sticky nodes
@@ -67,7 +81,24 @@ Async -> if leader fails it loses data, can continue processing even when follow
 
 - If user makes reads from multiple replicas depending on replication lag and order user can appear to go back in time
 - Thus need a guarantee reads happen in the same right order i.e. **monotonically**
-- ![Monotonic reads anomaly](media/monotonic-reads-anomaly.png)
+
+```mermaid
+sequenceDiagram
+    participant A as User 1234
+    participant L as Leader
+    participant F1 as Follower 1
+    participant F2 as Follower 2
+    participant B as User 2345
+    A->>L: insert into comments<br/>(author, reply_to, message)<br/>values(1234, 55555, 'Sounds good!')
+    L-->>A: insert ok
+    L->>F1: insert into comments...
+    B->>F1: select * from comments<br/>where reply_to = 55555
+    F1-->>B: 1 result
+    B->>F2: select * from comments<br/>where reply_to = 55555
+    F2-->>B: no results!
+    L->>F2: insert into comments... (arrives late)
+```
+
 - Solution:
     - Sticky Replica: i.e. user makes reads from same replica always
     - Timestamp based: Refuse to read from older or do not replace newer data when encountering older data
@@ -76,7 +107,24 @@ Async -> if leader fails it loses data, can continue processing even when follow
 
 - If user reads using independent readers on dbs cause and effect can appear in incorrect order
 - We need a guarantee that reads happen in same order of writes
-- ![Monotonic reads anomaly](media/monotonic-reads-anomaly.png)
+
+```mermaid
+sequenceDiagram
+    participant A as User 1234
+    participant L as Leader
+    participant F1 as Follower 1
+    participant F2 as Follower 2
+    participant B as User 2345
+    A->>L: insert into comments<br/>(author, reply_to, message)<br/>values(1234, 55555, 'Sounds good!')
+    L-->>A: insert ok
+    L->>F1: insert into comments...
+    B->>F1: select * from comments<br/>where reply_to = 55555
+    F1-->>B: 1 result
+    B->>F2: select * from comments<br/>where reply_to = 55555
+    F2-->>B: no results!
+    L->>F2: insert into comments... (arrives late)
+```
+
 - Solution:
     - Entries which have a causal dependency should be written to same node
     - Use complex algorithms which track this before that
@@ -142,7 +190,39 @@ Async -> if leader fails it loses data, can continue processing even when follow
 
 - Often done in order to have high availablity and reliablity
 - Node can be leader of one partition and follower of another
-- ![Partitions replicated across four nodes](media/partitioning-with-replication.png)
+
+<cards columns="2">
+<card title="Node 1">
+
+- Partition 1 <pill blue>Leader</pill>
+- Partition 2 <pill gray>Follower</pill>
+- Partition 3 <pill gray>Follower</pill>
+
+</card>
+<card title="Node 2">
+
+- Partition 2 <pill gray>Follower</pill>
+- Partition 3 <pill blue>Leader</pill>
+- Partition 4 <pill gray>Follower</pill>
+
+</card>
+<card title="Node 3">
+
+- Partition 1 <pill gray>Follower</pill>
+- Partition 2 <pill blue>Leader</pill>
+- Partition 4 <pill gray>Follower</pill>
+
+</card>
+<card title="Node 4">
+
+- Partition 1 <pill gray>Follower</pill>
+- Partition 3 <pill gray>Follower</pill>
+- Partition 4 <pill blue>Leader</pill>
+
+</card>
+</cards>
+
+Replication streams run per partition, from its leader to its followers. A user writing to partition 4 writes to that partition's leader on node 4.
 
 ### Skew
 
@@ -216,11 +296,89 @@ Async -> if leader fails it loses data, can continue processing even when follow
   - Have a routing layer
   - Have node point to others
   - Store at client, choose using hash
-  - ![Three ways to route a request to the right partition](media/request-routing.png)
+
+  <choices>
+  <choice label="1. Ask any node">
+
+  ```mermaid
+  graph TD
+      client["client"]
+      n0["node 0<br/>knows partition map"]
+      n1["node 1<br/>knows partition map"]
+      n2["node 2<br/>holds 'foo'<br/>knows partition map"]
+      client -->|"get 'foo', node 0 chosen randomly"| n0
+      client ~~~ n1
+      n0 -->|"'foo' lives on node 2"| n2
+  ```
+
+  </choice>
+  <choice label="2. Routing tier">
+
+  ```mermaid
+  graph TD
+      client["client"]
+      router["routing tier<br/>knows partition map"]
+      n0["node 0"]
+      n1["node 1"]
+      n2["node 2<br/>holds 'foo'"]
+      client -->|"get 'foo'"| router
+      router ~~~ n0
+      router ~~~ n1
+      router -->|"'foo' lives on node 2"| n2
+  ```
+
+  </choice>
+  <choice label="3. Partition-aware client">
+
+  ```mermaid
+  graph TD
+      client["client<br/>knows partition map"]
+      n0["node 0"]
+      n1["node 1"]
+      n2["node 2<br/>holds 'foo'"]
+      client ~~~ n0
+      client ~~~ n1
+      client -->|"get 'foo', connect directly to node 2"| n2
+  ```
+
+  </choice>
+  </choices>
+
 - Zookeeper:
   - Common service which every node registers to.
   - Routing tier directly connects to this to get routing info
-  - ![ZooKeeper tracking which node holds each key range](media/zookeeper-routing.png)
+
+  ```mermaid
+  graph TD
+      client["client"]
+      router["routing tier<br/>knows partition map"]
+      zk[("ZooKeeper<br/>knows partition map")]
+      n0["node 0"]
+      n1["node 1"]
+      n2["node 2"]
+      client -->|"get 'Danube'"| router
+      zk -.-> router
+      router --> n2
+      n0 -.-> zk
+      n1 -.-> zk
+      n2 -.-> zk
+  ```
+
+  | Key range | Partition | Node | IP address |
+  |---|---|---|---|
+  | A-ak — Bayes | partition 0 | node 0 | 10.20.30.100 |
+  | Bayeu — Ceanothus | partition 1 | node 1 | 10.20.30.101 |
+  | Ceara — Deluc | partition 2 | node 2 | 10.20.30.102 |
+  | Delusion — Frenssen | partition 3 | node 0 | 10.20.30.100 |
+  | Freon — Holderlin | partition 4 | node 1 | 10.20.30.101 |
+  | Holderness — Krasnoje | partition 5 | node 2 | 10.20.30.102 |
+  | Krasnokamsk — Menadra | partition 6 | node 0 | 10.20.30.100 |
+  | Menage — Ottawa | partition 7 | node 1 | 10.20.30.101 |
+  | Otter — Rethimnon | partition 8 | node 2 | 10.20.30.102 |
+  | Reti — Solovets | partition 9 | node 0 | 10.20.30.100 |
+  | Solovyov — Truck | partition 10 | node 1 | 10.20.30.101 |
+  | Trudeau — Zywiec | partition 11 | node 2 | 10.20.30.102 |
+
 - Gossip Protocol:
   - Nodes gossip between each other
   - Request can be sent to any node which routes to appropriate Node

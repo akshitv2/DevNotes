@@ -95,7 +95,21 @@ When to Use:
 
 #### Trie (Prefix Tree)
 
-![Trie](media/trie.png)  
+Words stored: `and`, `ant`, `dad`, `do`
+
+```mermaid
+graph TD
+    root(("Root"))
+    root -->|a| a1(("a"))
+    root -->|d| d1(("d"))
+    a1 -->|n| n1(("n"))
+    d1 -->|a| a2(("a"))
+    d1 -->|o| o1(("do"))
+    n1 -->|d| and(("and"))
+    n1 -->|t| ant(("ant"))
+    a2 -->|d| dad(("dad"))
+```
+
 Tree-like data structure used to store a dynamic set of strings with each node being a character, insertion is
 always `O(L)` (L=length of string)    
 Useful in text matching like autocomplete
@@ -106,7 +120,39 @@ Useful in text matching like autocomplete
 
 A specialized tree-based data structure that satisfies the heap property: in a Min-Heap, the root is always the
 minimum element.
-![Heap](media/heap.png)
+
+<left-right>
+<left>
+
+**Min Heap**
+
+```mermaid
+graph TD
+    a((10)) --- b((15))
+    a --- c((30))
+    b --- d((40))
+    b --- e((50))
+    c --- f((100))
+    c --- g((40))
+```
+
+</left>
+<right>
+
+**Max Heap**
+
+```mermaid
+graph TD
+    a((100)) --- b((40))
+    a --- c((50))
+    b --- d((10))
+    b --- e((15))
+    c --- f((50))
+    c --- g((40))
+```
+
+</right>
+</left-right>
 
 Time Complexity: Get Min/Max: `O(1)`, Insert/Delete: `O(log n)`
  - When to use:

@@ -77,7 +77,16 @@ HTTP ≠ REST. REST is a paradigm with strict architectural constraints. Raw HTT
 and protocols like SOAP or RPC frequently run over HTTP without adhering to REST principles.
 </callout>
 
-![REST API model](media/rest-api-model.png)
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant A as REST API
+    participant S as Server
+    C->>A: GET / POST / PUT / DELETE
+    A->>S: HTTP Request
+    S-->>A: HTTP Response
+    A-->>C: JSON / XML / HTML
+```
 
 **Core Architectural Constraints:**
 

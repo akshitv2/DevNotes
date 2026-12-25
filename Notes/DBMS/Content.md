@@ -214,8 +214,44 @@ Most modern databases no longer limit themselves to a single category.
 - **Participation constraint**: total (double line — every entity must participate) vs. partial.
 - **Weak entity**: doesn't have a primary key of its own; depends on a strong (owner) entity via a foreign key + partial
   key (discriminator). Represented with a double rectangle.
-- ![Sample ER diagram of students and colleges](media/er-diagram-student.png)
-- ![Entity relationship diagram of an internet sales model](media/er-diagram-sales.png)
+
+```mermaid
+graph LR
+    id(["Stu_Id"]) --- s["Student"]
+    name(["Stu_Name"]) --- s
+    addr(["Stu_Addr"]) --- s
+    s --- r{"StudyIn"}
+    r --- c["College"]
+    c --- cid(["Col_ID"])
+    c --- cname(["Col_Name"])
+```
+
+*Sample E-R diagram: rectangles are entities, the diamond is a relationship, rounded boxes are attributes.*
+
+```mermaid
+graph TD
+    company["Company<br/>Name"] ---|1| produces{"Produces"}
+    produces ---|1..N| item["Item<br/>Name, Price"]
+    shipping["Shipping"] ---|1| ships{"Ships Item"}
+    ships ---|N| customer["Customer<br/>Name, Address, E-mail"]
+    customer ---|0..N| orders{"Orders"}
+    orders ---|1..N| item
+    customer --- has{"Has"}
+    has --- card["Credit Card"]
+    card --- verifies{"Verifies"}
+    shipping --- forwards{"Forwards Order"}
+    forwards --- ecom["E-Commerce"]
+    ecom --- processes{"Processes"}
+    processes --- order["Order<br/>Order Number"]
+    order ---|1| creates{"Creates"}
+    creates ---|1| cart["Shopping Cart"]
+    order ---|1| holds{"Contains"}
+    holds ---|1..N| item
+    cart ---|1| contains{"Contains"}
+    contains ---|1..N| item
+```
+
+*Internet sales model. Boxes are entities (attributes listed under the name) and diamonds are actions. 1 = one, N = many, 0..N = zero or more (optional).*
 
 ### 2.2 Generalization, Specialization & Aggregation
 
@@ -529,16 +565,51 @@ every `INSERT`/`UPDATE`/`DELETE` must also update the index).
 ### 5.2 B-Trees & B+ Trees
 
 - **B-Trees**:
-    - ![B-tree with many keys per node](media/b-tree-large.png)
+
+    ```mermaid
+    graph TD
+        r["100 | 155 | 226"]
+        r --> a["48 | 50 | 79"]
+        r --> b["128 | 140"]
+        r --> c["168 | 200"]
+        r --> d["270 | 290"]
+        b --> b1["105 | 117"]
+        b --> b2["120"]
+        b --> b3["145"]
+        d --> d1["250 | 264"]
+        d --> d2["299"]
+        d --> d3["300 | 320 | 439"]
+    ```
+
     - self-balancing search trees;
     - Each node can have multiple children. Guarantees `O(log n)` time complexity for search, insertion, and deletion.
     - Are flat and wide due to having more than 2 children
     - Store both keys and their associated data/pointers in both internal nodes and leaf nodes. If a match is found in
       an internal node, the database can return the row immediately without traversing down to the leaves.
 
-![B-tree with two levels of keys](media/b-tree.png)
+```mermaid
+graph TD
+    r["0018"]
+    r --- a["0003"]
+    r --- b["0021"]
+    a --- a1["0001"]
+    a --- a2["0013"]
+    b --- b1["0020"]
+    b --- b2["0027 | 0033"]
+```
+
 - **B+ Trees**: a variation of the B-Tree.
-    - ![Small B+ tree with linked leaves](media/b-plus-tree.png)
+
+    <flowchart>
+    <node-root title="0003"></node-root>
+    <node-left title="0001" level="2"></node-left>
+    <node-right title="0003 | 0033" level="2"></node-right>
+    <arrows>
+    root -> left, right
+    left -> right
+    </arrows>
+    </flowchart>
+
     - Internal nodes only store keys (for routing); data pointers live only in leaf nodes.
     - Leaf nodes are linked together in a sequential chain — great for range queries (`BETWEEN`, `<`, `>`, `ORDER BY`)
       as well as equality lookups.

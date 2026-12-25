@@ -157,7 +157,33 @@ icon: book-open
     - SSTables (Sorted String Tables):
         - Instead of random appending, append to each key
     - LSM-Trees (Log Structured Merge Trees):
-        - ![LSM tree compaction levels](media/lsm-compaction.png)
+
+        ```mermaid
+        graph TD
+            subgraph L0["Level 0"]
+                a["file"]
+                b["file"]
+                c["file"]
+                d["file"]
+                e["file"]
+                f["file"]
+            end
+            subgraph L1["Level 1"]
+                g["sorted file"]
+                h["sorted file"]
+                i["sorted file"]
+            end
+            subgraph L2["Level 2"]
+                j["one larger sorted file"]
+            end
+            a & b --> g
+            c & d --> h
+            e & f --> i
+            g & h & i --> j
+        ```
+
+        *Compaction continues creating fewer, larger and larger files.*
+
         - Not an actual tree, more like large array where parts are sorted by compaction in tree like manner
         - High throughput in memory structure, dump to SSTables
     - Compaction:
@@ -287,5 +313,27 @@ icon: book-open
     - Partitioning → Dividing data across nodes (sharding)
     - Replica Keeps Copy of Data, Leader is source of truth as leader supports write and replicas only support read (
       also called master slave)
-      ![Leader and follower replication streams](media/leader-follower-replication.png)
+
+      ```mermaid
+      graph LR
+          u1["User 1234<br/>configures new profile picture"]
+          leader[("Leader replica")]
+          f1[("Follower replica")]
+          f2[("Follower replica")]
+          u2["User 2345<br/>views user 1234's profile"]
+          u1 -->|"read-write: update users set picture_url = 'me-new.jpg' where user_id = 1234"| leader
+          leader -->|replication stream| f1
+          leader -->|replication stream| f2
+          u2 -->|"read-only: select * from users where user_id = 1234"| f2
+      ```
+
+      | Data change field | Value       |
+      |-------------------|-------------|
+      | table             | users       |
+      | primary key       | 1234        |
+      | column            | picture_url |
+      | old_value         | me-old.jpg  |
+      | new_value         | me-new.jpg  |
+      | transaction       | 987654321   |
+
     - 

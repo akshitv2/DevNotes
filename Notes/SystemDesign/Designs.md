@@ -34,7 +34,21 @@ icon: drafting-compass
 
 ## 2. Database Replication:
 
-![Primary database replicating to three read replicas](../Books/media/primary-replica-replication.png)
+```mermaid
+graph LR
+    web["Web servers"]
+    master[("Master DB")]
+    s1[("Slave DB1")]
+    s2[("Slave DB2")]
+    s3[("Slave DB3")]
+    web -->|writes| master
+    master <-->|DB replication| s1
+    master <-->|DB replication| s2
+    master <-->|DB replication| s3
+    web -->|reads| s1
+    web -->|reads| s2
+    web -->|reads| s3
+```
 
 - Usually done with a master slave relationship (often called Primary Replica or Leader Follower)
 - Write operations are only supported by Master node

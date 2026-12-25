@@ -638,7 +638,23 @@ class Proxy implements Subject {
 Passes requests along a sequential chain of potential handlers until one processes the request. (e.g., Spring Security
 Filters).
 
-![Chain of responsibility](media/chain-of-responsibility.png)
+```mermaid
+graph LR
+    req["Request"]
+    subgraph chain["Chain of Responsibility"]
+        h1["Handler"]
+        h2["Handler"]
+        h3["Handler"]
+    end
+    sys["Ordering System"]
+    req --> h1
+    h1 -->|passes| h2
+    h2 -->|passes| h3
+    h3 -->|passes| sys
+    h1 -.-> x1(["rejected"])
+    h2 -.-> x2(["rejected"])
+    h3 -.-> x3(["rejected"])
+```
 
 ---
 
@@ -716,18 +732,67 @@ internal representation.
 Restricts direct communications between objects by forcing all collaboration to route through a single mediator
 component thus removing N to N coupling, channeling flow of data through mediator
 
-<cards columns="2">
-<card title="Without a mediator">
+<choices>
+<choice label="Without a mediator">
 
-![Components talking to each other directly](media/mediator-without.png)
+```mermaid
+graph LR
+    subgraph login["LogIn Dialog"]
+        lb["Button"]
+        ld["Dialog"]
+        lc["Checkbox"]
+        t1["TextField"]
+        t2["TextField"]
+        lb <--> ld
+        lb <--> t2
+        lb <--> lc
+        ld <--> lc
+        ld <--> t1
+        t1 <--> t2
+        lc <--> t2
+    end
+    subgraph profile["Profile Dialog"]
+        b1["Button"]
+        b2["Button"]
+        dlg["Dialog"]
+        tabs["Tabs"]
+        chk["Checkbox"]
+        txt["TextFields"]
+        b1 <--> dlg
+        b1 <--> txt
+        b2 <--> dlg
+        b2 <--> chk
+        chk <--> dlg
+        chk <--> txt
+        dlg <--> tabs
+        tabs <--> txt
+    end
+```
 
-</card>
-<card title="With a mediator">
+</choice>
+<choice label="With a mediator">
 
-![Components talking through a mediator](media/mediator-with.png)
+```mermaid
+graph LR
+    subgraph login["LogIn Dialog"]
+        ld(["Dialog (mediator)"])
+        lb["Button"] <--> ld
+        ld <--> lc["Checkbox"]
+        ld <--> t1["TextField"]
+        ld <--> t2["TextField"]
+    end
+    subgraph profile["Profile Dialog"]
+        dlg(["Dialog (mediator)"])
+        b1["Button"] <--> dlg
+        b2["Button"] <--> dlg
+        dlg <--> tabs["Tabs"]
+        dlg <--> chk["Checkbox"]
+        dlg <--> txt["TextFields"]
+    end
+```
 
-</card>
-</cards>
+</choice>
+</choices>
 
 ---
 
